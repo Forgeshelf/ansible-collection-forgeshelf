@@ -90,3 +90,33 @@ forgeshelf_shelves: []
 # with their snapshots, environments and grants. The default shelves and the
 # shelves kept for a single source are never removed.
 forgeshelf_shelves_prune: false
+
+# @var forgeshelf_notifications
+# @var forgeshelf_notifications:type: list of dict
+# @var forgeshelf_notifications:description: >
+# Notification channels to manage, applied after the shelves, found by name.
+# Each entry takes the options of the forgeshelf.forgeshelf.forgeshelf_notification
+# module: name, and optionally state, kind (required for a new channel),
+# webhook_url, secret, server, topic, token, to, enabled, include_prereleases,
+# sources (forge, owner and repo of existing sources; empty for every source)
+# and update_secrets. The task of an entry with a secret or a token hides its
+# output. Two channels of the same name on the server make the role fail: remove
+# one first.
+# @var forgeshelf_notifications:example: >
+# forgeshelf_notifications:
+#   - name: "Releases"
+#     kind: "ntfy"
+#     server: "https://ntfy.sh"
+#     topic: "example-releases"
+#     token: "{{ vault_ntfy_token }}"
+#   - name: "Team"
+#     kind: "email"
+#     to: ["ops@example.org"]
+forgeshelf_notifications: []
+
+# @var forgeshelf_notifications_prune
+# @var forgeshelf_notifications_prune:type: bool
+# @var forgeshelf_notifications_prune:description: >
+# Remove the notification channels whose name forgeshelf_notifications does
+# not list.
+forgeshelf_notifications_prune: false

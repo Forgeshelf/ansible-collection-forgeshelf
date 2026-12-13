@@ -52,3 +52,29 @@
           - "tools.format == 'rpm'"
           - "tools.auto_include"
           - "tools.own_key.fingerprint | length > 0"
+
+    - name: "List the notification channels"
+      forgeshelf.forgeshelf.forgeshelf_notification_info:
+        url: "http://127.0.0.1:8080"
+        api_username: "admin"
+        api_password: "molecule-admin-password"
+      register: "forgeshelf_notifications_found"
+
+    - name: "Check the notification channels"
+      vars:
+        channels: "{{ forgeshelf_notifications_found.notifications }}"
+        releases: "{{ channels | selectattr('name', 'equalto', 'Releases') | first }}"
+        deployments: "{{ channels | selectattr('name', 'equalto', 'Deployments') | first }}"
+        team: "{{ channels | selectattr('name', 'equalto', 'Team') | first }}"
+      ansible.builtin.assert:
+        that:
+          - "channels | map(attribute='name') | sort == ['Deployments', 'Releases', 'Team']"
+          - "releases.target.kind == 'ntfy'"
+          - "releases.target.server == 'https://ntfy.example.org'"
+          - "releases.target.has_token"
+          - "releases.source_ids | length == 1"
+          - "deployments.target.has_secret"
+          - "deployments.include_prereleases"
+          - "deployments.source_ids | length == 0"
+          - "team.target.to == ['ops@example.org']"
+          - "not team.enabled"
