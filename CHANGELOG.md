@@ -6,6 +6,7 @@
 
 ## 🚀 New Features
 
+- feat: add the forgeshelf\_source modules and the configure role [\#3](https://github.com/Forgeshelf/ansible-collection-forgeshelf/pull/3) ([plopoyop](https://github.com/plopoyop))
 - feat: add the install role [\#1](https://github.com/Forgeshelf/ansible-collection-forgeshelf/pull/1) ([plopoyop](https://github.com/plopoyop))
 
 ## 🐛 Bug Fixes
