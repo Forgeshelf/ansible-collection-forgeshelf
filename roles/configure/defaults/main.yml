@@ -60,3 +60,33 @@ forgeshelf_sources: []
 # with their releases, including those of a forge no longer configured. With
 # an empty forgeshelf_sources, every source is removed.
 forgeshelf_sources_prune: false
+
+# @var forgeshelf_shelves
+# @var forgeshelf_shelves:type: list of dict
+# @var forgeshelf_shelves:description: >
+# Shelves to manage, applied after the sources. Each entry takes the options
+# of the forgeshelf.forgeshelf.forgeshelf_shelf module: format and slug, and
+# optionally state, name, visibility (required for a new shelf),
+# auto_include, sources (forge, owner and repo of existing sources) and
+# signing_key.
+# @var forgeshelf_shelves:example: >
+# forgeshelf_shelves:
+#   - format: "apt"
+#     slug: "default"
+#     visibility: "private"
+#   - format: "apt"
+#     slug: "internal"
+#     name: "Internal tools"
+#     visibility: "private"
+#     sources:
+#       - owner: "cli"
+#         repo: "cli"
+forgeshelf_shelves: []
+
+# @var forgeshelf_shelves_prune
+# @var forgeshelf_shelves_prune:type: bool
+# @var forgeshelf_shelves_prune:description: >
+# Remove the shelves of the server that forgeshelf_shelves does not list,
+# with their snapshots, environments and grants. The default shelves and the
+# shelves kept for a single source are never removed.
+forgeshelf_shelves_prune: false

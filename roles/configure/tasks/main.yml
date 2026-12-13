@@ -4,15 +4,20 @@
     that:
       - "forgeshelf_api_token | length > 0 or forgeshelf_api_password | length > 0"
       - "forgeshelf_sources is sequence and forgeshelf_sources is not string"
+      - "forgeshelf_shelves is sequence and forgeshelf_shelves is not string"
+      - >-
+        forgeshelf_shelves | rejectattr('format', 'defined') | list | length == 0
+        and forgeshelf_shelves | rejectattr('slug', 'defined') | list | length == 0
       - >-
         forgeshelf_sources | rejectattr('owner', 'defined') | list | length == 0
         and forgeshelf_sources | rejectattr('repo', 'defined') | list | length == 0
     fail_msg: >-
-      Set forgeshelf_api_password (or forgeshelf_api_token), and give each entry
-      of forgeshelf_sources an owner and a repo.
+      Set forgeshelf_api_password (or forgeshelf_api_token), give each entry
+      of forgeshelf_sources an owner and a repo, and each entry of
+      forgeshelf_shelves a format and a slug.
     quiet: true
 
-- name: "Manage the sources"
+- name: "Manage the sources and the shelves"
   module_defaults:
     group/forgeshelf.forgeshelf.forgeshelf:
       url: "{{ forgeshelf_api_url }}"
@@ -77,3 +82,47 @@
           when: "forgeshelf_source_key not in forgeshelf_declared_keys"
           vars:
             forgeshelf_source_key: "{{ item.forge | default('', true) | lower }}/{{ item.owner | lower }}/{{ item.repo | lower }}"
+
+    - name: "Apply the declared shelves"  # noqa: args[module] (url comes from module_defaults)
+      forgeshelf.forgeshelf.forgeshelf_shelf:
+        format: "{{ item.format }}"
+        slug: "{{ item.slug }}"
+        state: "{{ item.state | default('present') }}"
+        name: "{{ item.name | default(omit) }}"
+        visibility: "{{ item.visibility | default(omit) }}"
+        auto_include: "{{ item.auto_include | default(omit) }}"
+        sources: "{{ item.sources | default(omit) }}"
+        signing_key: "{{ item.signing_key | default(omit) }}"
+      loop: "{{ forgeshelf_shelves }}"
+      loop_control:
+        label: "{{ item.format }}/{{ item.slug }}"
+
+    - name: "Remove the undeclared shelves"
+      when: "forgeshelf_shelves_prune | bool"
+      block:
+        - name: "List the shelves"  # noqa: args[module] (url comes from module_defaults)
+          forgeshelf.forgeshelf.forgeshelf_shelf_info:
+          register: "forgeshelf_shelves_found"
+
+        - name: "Reset the declared shelves"
+          ansible.builtin.set_fact:
+            forgeshelf_declared_shelves: []
+
+        - name: "Collect the declared shelves"
+          ansible.builtin.set_fact:
+            forgeshelf_declared_shelves: "{{ forgeshelf_declared_shelves + [item.format ~ '/' ~ (item.slug | trim)] }}"
+          loop: "{{ forgeshelf_shelves }}"
+          loop_control:
+            label: "{{ item.format }}/{{ item.slug }}"
+          when: "item.state | default('present') == 'present'"
+
+        # The default shelves and those kept for a single source cannot be removed.
+        - name: "Remove a shelf not in forgeshelf_shelves"  # noqa: args[module] (url comes from module_defaults)
+          forgeshelf.forgeshelf.forgeshelf_shelf:
+            format: "{{ item.format }}"
+            slug: "{{ item.slug }}"
+            state: "absent"
+          loop: "{{ forgeshelf_shelves_found.shelves | rejectattr('slug', 'equalto', 'default') | rejectattr('source_id') | list }}"
+          loop_control:
+            label: "{{ item.format }}/{{ item.slug }}"
+          when: "item.format ~ '/' ~ item.slug not in forgeshelf_declared_shelves"

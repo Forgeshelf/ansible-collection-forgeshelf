@@ -19,3 +19,13 @@
         owner: "junegunn"
         repo: "fzf"
         formats: ["deb"]
+
+    - name: "Create a shelf that forgeshelf_shelves does not declare"
+      forgeshelf.forgeshelf.forgeshelf_shelf:
+        url: "http://127.0.0.1:8080"
+        api_username: "admin"
+        api_password: "molecule-admin-password"
+        format: "apt"
+        slug: "old"
+        visibility: "public"
+        auto_include: true
