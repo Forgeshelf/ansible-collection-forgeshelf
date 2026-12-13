@@ -1,0 +1,89 @@
+#!/usr/bin/python
+from __future__ import annotations
+
+DOCUMENTATION = r"""
+---
+module: forgeshelf_notification_info
+short_description: List the notification channels of a Forgeshelf server
+description:
+  - Returns the notification channels of a Forgeshelf server, without their
+    secrets, and whether email delivery is configured.
+version_added: "0.1.0"
+author:
+  - Clément Hubert (@plopoyop)
+extends_documentation_fragment:
+  - forgeshelf.forgeshelf.auth
+options:
+  name:
+    description:
+      - Only the channels of that name.
+    type: str
+"""
+
+EXAMPLES = r"""
+- name: "List the notification channels"
+  forgeshelf.forgeshelf.forgeshelf_notification_info:
+    url: "https://packages.example.org"
+    api_username: "admin"
+    api_password: "{{ vault_forgeshelf_password }}"
+  register: "forgeshelf_channels"
+"""
+
+RETURN = r"""
+notifications:
+  description: The channels, as M(forgeshelf.forgeshelf.forgeshelf_notification) returns them.
+  returned: always
+  type: list
+  elements: dict
+email_configured:
+  description: Whether the server can deliver email (SMTP configured).
+  returned: always
+  type: bool
+"""
+
+from ansible.module_utils.basic import AnsibleModule
+from ansible_collections.forgeshelf.forgeshelf.plugins.module_utils.forgeshelf_client import (
+    ForgeshelfClientError,
+)
+from ansible_collections.forgeshelf.forgeshelf.plugins.module_utils.forgeshelf_client.common import (
+    AUTH_ARGUMENT_SPEC,
+    client_from_module,
+)
+from ansible_collections.forgeshelf.forgeshelf.plugins.module_utils.forgeshelf_client.notification import (
+    find_channels,
+    list_channels,
+    to_result,
+)
+
+
+def run(module, client):
+    listing = list_channels(client)
+    channels = listing.get("channels") or []
+    if module.params["name"] is not None:
+        channels = find_channels(channels, module.params["name"])
+    return dict(
+        changed=False,
+        notifications=[to_result(c) for c in channels],
+        email_configured=bool(listing.get("emailConfigured")),
+    )
+
+
+def main():
+    spec = dict(AUTH_ARGUMENT_SPEC)
+    spec.update(name=dict(type="str"))
+    module = AnsibleModule(
+        argument_spec=spec,
+        required_together=[("api_username", "api_password")],
+        required_one_of=[("api_token", "api_username")],
+        mutually_exclusive=[("api_token", "api_username")],
+        supports_check_mode=True,
+    )
+    try:
+        result = run(module, client_from_module(module))
+    except (ForgeshelfClientError, ValueError) as e:
+        module.fail_json(msg=str(e))
+    module.exit_json(**result)
+
+
+if __name__ == "__main__":
+    main()
