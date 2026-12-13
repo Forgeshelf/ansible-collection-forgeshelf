@@ -1,0 +1,538 @@
+{
+  "lockfile_version": "1",
+  "packages": {
+    "ansible-doctor@8.4.4": {
+      "last_modified": "2026-12-07T12:36:53Z",
+      "resolved": "github:NixOS/nixpkgs/30f6a86ee02f1c2ed24823738c3d9e2921c28811#ansible-doctor",
+      "source": "devbox-search",
+      "version": "8.4.4",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/b6gnnyyz840g1r04ynfrhlf481pp613s-ansible-doctor-8.4.4",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/c2slqkv7cfjvm2nzq6nvapayfv7dn5sd-ansible-doctor-8.4.4-dist"
+            }
+          ],
+          "store_path": "/nix/store/b6gnnyyz840g1r04ynfrhlf481pp613s-ansible-doctor-8.4.4"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/zf49b9sbshh9gd5i3b88pyxw2bgp4f42-ansible-doctor-8.4.4",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/z2wc26f6rlvj6mxdhn0q61pr7pwjjysb-ansible-doctor-8.4.4-dist"
+            }
+          ],
+          "store_path": "/nix/store/zf49b9sbshh9gd5i3b88pyxw2bgp4f42-ansible-doctor-8.4.4"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/2brmkhfq2ihs7g5hykknpg4bdvx5dw7l-ansible-doctor-8.4.4",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/vfdya539dji1lk4gqxdvs5vqa5zc5hkc-ansible-doctor-8.4.4-dist"
+            }
+          ],
+          "store_path": "/nix/store/2brmkhfq2ihs7g5hykknpg4bdvx5dw7l-ansible-doctor-8.4.4"
+        }
+      }
+    },
+    "ansible-lint@26.11.1": {
+      "last_modified": "2026-12-11T21:24:11Z",
+      "resolved": "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#ansible-lint",
+      "source": "devbox-search",
+      "version": "26.11.1",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/j21y5sd3aijdbv3mqmd0nx9yp0gmpr9m-ansible-lint-26.11.1",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/xcllmzpjz5zbxgf9y1x4qgb69knshly0-ansible-lint-26.11.1-dist"
+            }
+          ],
+          "store_path": "/nix/store/j21y5sd3aijdbv3mqmd0nx9yp0gmpr9m-ansible-lint-26.11.1"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/14803p8hxd6am68i8kgl2h3dmppwn9nc-ansible-lint-26.11.1",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/bvpz4j3y7y6yryy8lbq3d6hfc0caw96z-ansible-lint-26.11.1-dist"
+            }
+          ],
+          "store_path": "/nix/store/14803p8hxd6am68i8kgl2h3dmppwn9nc-ansible-lint-26.11.1"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/cs19041bii13mgq0i3lzpgqpdnglx551-ansible-lint-26.11.1",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/ngbyhbk9mbmqpc2hkdijx9p151lld94f-ansible-lint-26.11.1-dist"
+            }
+          ],
+          "store_path": "/nix/store/cs19041bii13mgq0i3lzpgqpdnglx551-ansible-lint-26.11.1"
+        }
+      }
+    },
+    "git@2.56.1": {
+      "last_modified": "2026-12-11T21:24:11Z",
+      "resolved": "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#git",
+      "source": "devbox-search",
+      "version": "2.56.1",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/vcnhc7pqcfswxbj5frwr24nvaqxj5hfz-git-2.56.1",
+              "default": true
+            },
+            {
+              "name": "doc",
+              "path": "/nix/store/w7qxn664ap2y56pms2xcj332dg0y74zm-git-2.56.1-doc"
+            }
+          ],
+          "store_path": "/nix/store/vcnhc7pqcfswxbj5frwr24nvaqxj5hfz-git-2.56.1"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/vbkvb88ygr02zxmgzpgjn4bg66kn214b-git-2.56.1",
+              "default": true
+            },
+            {
+              "name": "debug",
+              "path": "/nix/store/sw4h34m9008bmihcqp327dvk26602zis-git-2.56.1-debug"
+            },
+            {
+              "name": "doc",
+              "path": "/nix/store/jhzdghsggwln76r285w3h0ikhycazfxr-git-2.56.1-doc"
+            }
+          ],
+          "store_path": "/nix/store/vbkvb88ygr02zxmgzpgjn4bg66kn214b-git-2.56.1"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/j0vn7d8954pp81bykljvav4vnd4mlwfd-git-2.56.1",
+              "default": true
+            },
+            {
+              "name": "debug",
+              "path": "/nix/store/9xzfp7xzzy9s7c9vg69svbwxkfg2pdl6-git-2.56.1-debug"
+            },
+            {
+              "name": "doc",
+              "path": "/nix/store/1r7c6zfazg49zsr9ydc1ci00y02ajam8-git-2.56.1-doc"
+            }
+          ],
+          "store_path": "/nix/store/j0vn7d8954pp81bykljvav4vnd4mlwfd-git-2.56.1"
+        }
+      }
+    },
+    "github:NixOS/nixpkgs/nixpkgs-unstable": {
+      "last_modified": "2026-11-22T18:15:35Z",
+      "resolved": "github:NixOS/nixpkgs/619c39f6eac5d1ed6b8f073a9414baf7034b2356?lastModified=1795371335&narHash=sha256-oa2P5WZer1A4wuhatl92JyHHEjrrOdIyuvTuI5LUi9Q%3D"
+    },
+    "glibcLocales@2.42-61": {
+      "last_modified": "2026-05-21T08:15:18Z",
+      "resolved": "github:NixOS/nixpkgs/4a29d733e8a7d5b824c3d8c958a946a9867b3eb2#glibcLocales",
+      "source": "devbox-search",
+      "version": "2.42-61",
+      "systems": {
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/dlq1phn9xxacdc7pqfi7n4yn6b2npz6g-glibc-locales-2.42-61",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/dlq1phn9xxacdc7pqfi7n4yn6b2npz6g-glibc-locales-2.42-61"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/78i8xfh6bdkcnzc1bs3fpj7dbgvxxa4h-glibc-locales-2.42-61",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/78i8xfh6bdkcnzc1bs3fpj7dbgvxxa4h-glibc-locales-2.42-61"
+        }
+      }
+    },
+    "go-task@3.53.1": {
+      "last_modified": "2026-12-11T21:24:11Z",
+      "resolved": "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#go-task",
+      "source": "devbox-search",
+      "version": "3.53.1",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/5wgsvlm3w8pdajfky0xip7mhkn942mdw-go-task-3.53.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/5wgsvlm3w8pdajfky0xip7mhkn942mdw-go-task-3.53.1"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/2v838p1xfc1nsjbhlhcs2w5a4f7xw4m2-go-task-3.53.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/2v838p1xfc1nsjbhlhcs2w5a4f7xw4m2-go-task-3.53.1"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/aq4cy2vvfdcf0svkfsvi7q979xrpysh6-go-task-3.53.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/aq4cy2vvfdcf0svkfsvi7q979xrpysh6-go-task-3.53.1"
+        }
+      }
+    },
+    "podman@6.1.4": {
+      "last_modified": "2026-11-30T06:41:09Z",
+      "resolved": "github:NixOS/nixpkgs/7687e73ff4391c39d61e37f5628756e47bfb0cdf#podman",
+      "source": "devbox-search",
+      "version": "6.1.4",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/0wvw82dkjws4nx2fnq9zmdwkdcfl8van-podman-6.1.4",
+              "default": true
+            },
+            {
+              "name": "man",
+              "path": "/nix/store/6kwcny0d7khsm62hbbda9yb8dq3da1lk-podman-6.1.4-man",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/0wvw82dkjws4nx2fnq9zmdwkdcfl8van-podman-6.1.4"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/czflbph781mb06i3ri88539hdmbdcjbz-podman-6.1.4",
+              "default": true
+            },
+            {
+              "name": "man",
+              "path": "/nix/store/xmzcgin71c9w5h44lp78zm9g4413kl8k-podman-6.1.4-man",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/czflbph781mb06i3ri88539hdmbdcjbz-podman-6.1.4"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/504mzx7nz1zljvfd7yzs1rfm3j3ixsj6-podman-6.1.4",
+              "default": true
+            },
+            {
+              "name": "man",
+              "path": "/nix/store/xps8jwx6hc8i2kc8axa1vcnxilz2fhvn-podman-6.1.4-man",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/504mzx7nz1zljvfd7yzs1rfm3j3ixsj6-podman-6.1.4"
+        }
+      }
+    },
+    "prek@0.5.5": {
+      "last_modified": "2026-10-28T22:04:29Z",
+      "resolved": "github:NixOS/nixpkgs/e62746b0b472753ef019baceab6f1e2e52014980#prek",
+      "source": "devbox-search",
+      "version": "0.5.5",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/w4byqrpalqmlnj7qs75q2ddbgi09csxp-prek-0.5.5",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/w4byqrpalqmlnj7qs75q2ddbgi09csxp-prek-0.5.5"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/l0ggvqg03zd6if8h8qi39r66chdhcf04-prek-0.5.5",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/l0ggvqg03zd6if8h8qi39r66chdhcf04-prek-0.5.5"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/lccksrf23s7v70fjj57wqc4m9p3yyzqg-prek-0.5.5",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/lccksrf23s7v70fjj57wqc4m9p3yyzqg-prek-0.5.5"
+        }
+      }
+    },
+    "python314Packages.ansible@14.6.0": {
+      "last_modified": "2026-12-03T14:10:04Z",
+      "resolved": "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18#python314Packages.ansible",
+      "source": "devbox-search",
+      "version": "14.6.0",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/w6hcfsbzlbj4f3j9pncj82mla21kn4b7-python3.14-ansible-14.6.0",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/86abhfg95bs0ifzcscxdv9z49vjgf0hx-python3.14-ansible-14.6.0-dist"
+            }
+          ],
+          "store_path": "/nix/store/w6hcfsbzlbj4f3j9pncj82mla21kn4b7-python3.14-ansible-14.6.0"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/097gj7ywghlpqbw8a4dgqm2mqgipgn8d-python3.14-ansible-14.6.0",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/kcvi9bzdamyias5vfla6hzsp4qwia48d-python3.14-ansible-14.6.0-dist"
+            }
+          ],
+          "store_path": "/nix/store/097gj7ywghlpqbw8a4dgqm2mqgipgn8d-python3.14-ansible-14.6.0"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/ihgm98d6vwg524g8ciqdkgfrlp3m7s3j-python3.14-ansible-14.6.0",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/07hn5y74sf2f1wcqq9d58ariajn82lvn-python3.14-ansible-14.6.0-dist"
+            }
+          ],
+          "store_path": "/nix/store/ihgm98d6vwg524g8ciqdkgfrlp3m7s3j-python3.14-ansible-14.6.0"
+        }
+      }
+    },
+    "python314Packages.molecule-plugins@25.8.12": {
+      "last_modified": "2026-12-11T21:24:11Z",
+      "resolved": "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#python314Packages.molecule-plugins",
+      "source": "devbox-search",
+      "version": "25.8.12",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/xb9cvxjvq30p56g6wkbv9vk3dqaz5jhb-python3.14-molecule-plugins-25.8.12",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/2gfivqnw08rss88vvfpmq9cnizr8x8ms-python3.14-molecule-plugins-25.8.12-dist"
+            }
+          ],
+          "store_path": "/nix/store/xb9cvxjvq30p56g6wkbv9vk3dqaz5jhb-python3.14-molecule-plugins-25.8.12"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/h0b1375p7hpsg33q56b9r1r38fdr0nqb-python3.14-molecule-plugins-25.8.12",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/fc6401irxpf6whdv258ddlhda23mdpyb-python3.14-molecule-plugins-25.8.12-dist"
+            }
+          ],
+          "store_path": "/nix/store/h0b1375p7hpsg33q56b9r1r38fdr0nqb-python3.14-molecule-plugins-25.8.12"
+        },
+        "x86_64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/h0h2l64bvqw0cjw48pah13i7833dcpjv-python3.14-molecule-plugins-25.8.12",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/z677lm0f0kmmb9kbsk6i6vd4pgdxpiyc-python3.14-molecule-plugins-25.8.12-dist"
+            }
+          ],
+          "store_path": "/nix/store/h0h2l64bvqw0cjw48pah13i7833dcpjv-python3.14-molecule-plugins-25.8.12"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/h58d78j29d5bl101pn9z0pfjl7pwnk72-python3.14-molecule-plugins-25.8.12",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/rpsllza86slpyy4sxkzlgxan5y5s06ii-python3.14-molecule-plugins-25.8.12-dist"
+            }
+          ],
+          "store_path": "/nix/store/h58d78j29d5bl101pn9z0pfjl7pwnk72-python3.14-molecule-plugins-25.8.12"
+        }
+      }
+    },
+    "python314Packages.molecule@26.12.0": {
+      "last_modified": "2026-12-11T21:24:11Z",
+      "resolved": "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#python314Packages.molecule",
+      "source": "devbox-search",
+      "version": "26.12.0",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/jn0dk6gwq65xz4zjrgxwsb8qqqdag9l6-python3.14-molecule-26.12.0",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/yx6zw15c5rx2j6r251h35slh25fa2ln6-python3.14-molecule-26.12.0-dist"
+            }
+          ],
+          "store_path": "/nix/store/jn0dk6gwq65xz4zjrgxwsb8qqqdag9l6-python3.14-molecule-26.12.0"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/w32vbb14zy34dy291id2y2zx8cspx9nx-python3.14-molecule-26.12.0",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/ix25rwlv8i2wvg02yvm3mh38ihcry60l-python3.14-molecule-26.12.0-dist"
+            }
+          ],
+          "store_path": "/nix/store/w32vbb14zy34dy291id2y2zx8cspx9nx-python3.14-molecule-26.12.0"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/k9l84hsh9rgl97brxlfi5qskj7hl86fq-python3.14-molecule-26.12.0",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/26vwgd83yq62147jyqpk04mv4l13q8mc-python3.14-molecule-26.12.0-dist"
+            }
+          ],
+          "store_path": "/nix/store/k9l84hsh9rgl97brxlfi5qskj7hl86fq-python3.14-molecule-26.12.0"
+        }
+      }
+    },
+    "python314Packages.yamllint@1.38.0": {
+      "last_modified": "2026-12-11T21:24:11Z",
+      "resolved": "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#python314Packages.yamllint",
+      "source": "devbox-search",
+      "version": "1.38.0",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/l36hxjnlqnrrqgsl5crr9bj56vbyqbkb-python3.14-yamllint-1.38.0",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/6077ffx00f5lpd1n87w6yli41iv8l37g-python3.14-yamllint-1.38.0-dist"
+            }
+          ],
+          "store_path": "/nix/store/l36hxjnlqnrrqgsl5crr9bj56vbyqbkb-python3.14-yamllint-1.38.0"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/fx289hvkfg1bzq0jh3cyd0yi8dsi61sf-python3.14-yamllint-1.38.0",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/qlziwb38mmwk4m9064h6cwjdkq6agcrm-python3.14-yamllint-1.38.0-dist"
+            }
+          ],
+          "store_path": "/nix/store/fx289hvkfg1bzq0jh3cyd0yi8dsi61sf-python3.14-yamllint-1.38.0"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/slz4gx0c6hrzr8g50fjkjr0p4vk9zz4w-python3.14-yamllint-1.38.0",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/bq6jkdfcqi5f5zyqk1ipq2nj6k2vbda3-python3.14-yamllint-1.38.0-dist"
+            }
+          ],
+          "store_path": "/nix/store/slz4gx0c6hrzr8g50fjkjr0p4vk9zz4w-python3.14-yamllint-1.38.0"
+        }
+      }
+    }
+  }
+}
