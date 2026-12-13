@@ -1,0 +1,45 @@
+---
+forgeshelf_deb_arch:
+  x86_64: "amd64"
+  aarch64: "arm64"
+
+forgeshelf_rpm_arch:
+  x86_64: "x86_64"
+  aarch64: "aarch64"
+
+forgeshelf_package_file: >-
+  {{
+    'forgeshelf_' ~ forgeshelf_version ~ '_' ~ forgeshelf_deb_arch[ansible_facts['architecture']] ~ '.deb'
+    if ansible_facts['os_family'] == 'Debian' else
+    'forgeshelf-' ~ forgeshelf_version ~ '-1.' ~ forgeshelf_rpm_arch[ansible_facts['architecture']] ~ '.rpm'
+  }}
+
+forgeshelf_install_pending: >-
+  {{
+    'forgeshelf' not in ansible_facts['packages']
+    or ansible_facts['packages']['forgeshelf'][0]['version'] != forgeshelf_version
+  }}
+
+forgeshelf_env_file: "/etc/forgeshelf/forgeshelf.env"
+forgeshelf_dropin_dir: "/etc/systemd/system/forgeshelf.service.d"
+forgeshelf_download_dir: "/var/cache/ansible-forgeshelf"
+forgeshelf_first_start_flag: "/run/forgeshelf-ansible-installing"
+
+forgeshelf_control_characters: "[\\x00-\\x1f\\x7f]"
+
+# A NAME_FILE setting replaces NAME, which the server refuses alongside it.
+forgeshelf_file_replaced: >-
+  {{
+    forgeshelf_config | ansible.builtin.dict2items
+    | selectattr('key', 'ansible.builtin.match', '^.+_FILE$')
+    | selectattr('value', 'string')
+    | rejectattr('value', 'ansible.builtin.match', '^ *$')
+    | map(attribute='key')
+    | map('ansible.builtin.regex_replace', '_FILE$', '')
+    | list
+  }}
+forgeshelf_effective_config: >-
+  {{
+    dict(forgeshelf_file_replaced | ansible.builtin.zip_longest([], fillvalue=none))
+    | ansible.builtin.combine(forgeshelf_config)
+  }}

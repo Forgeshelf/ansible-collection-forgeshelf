@@ -1,0 +1,29 @@
+---
+galaxy_info:
+  role_name: "install"
+  description: "Install Forgeshelf from its .deb or .rpm package and configure it. On Debian and Ubuntu, python3-apt is installed first, also in check mode."
+  author: "Clément Hubert"
+  license: "MPL-2.0"
+  min_ansible_version: "2.19"
+  platforms:
+    - name: "Debian"
+      versions:
+        - "bookworm"
+        - "trixie"
+    - name: "Ubuntu"
+      versions:
+        - "noble"
+        - "resolute"
+    - name: "EL"
+      versions:
+        - "9"
+        - "10"
+    - name: "Fedora"
+      versions:
+        - "43"
+  galaxy_tags:
+    - "forgeshelf"
+    - "packages"
+    - "repository"
+
+dependencies: []

@@ -1,0 +1,65 @@
+---
+- name: "Verify"
+  hosts: "all"
+  gather_facts: false
+  tasks:
+    - name: "Read the configuration"
+      ansible.builtin.slurp:
+        src: "/etc/forgeshelf/forgeshelf.env"
+      register: "forgeshelf_env"
+
+    - name: "Read the configuration file mode"
+      ansible.builtin.stat:
+        path: "/etc/forgeshelf/forgeshelf.env"
+      register: "forgeshelf_env_stat"
+
+    - name: "Read the service properties"
+      ansible.builtin.systemd_service:
+        name: "forgeshelf"
+      register: "forgeshelf_unit"
+
+    - name: "Read the environment of the server process"
+      ansible.builtin.shell: "tr '\\000' '\\n' < /proc/{{ forgeshelf_unit.status.MainPID }}/environ"
+      register: "forgeshelf_environ"
+      changed_when: false
+
+    - name: "Look for the first start gate"
+      ansible.builtin.stat:
+        path: "{{ item }}"
+      register: "forgeshelf_gate"
+      loop:
+        - "/etc/systemd/system/forgeshelf.service.d/ansible-first-start.conf"
+        - "/run/forgeshelf-ansible-installing"
+
+    - name: "Sign in with the administrator password set by the role"
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:8080/api/v1/auth/login"
+        method: "POST"
+        body_format: "json"
+        body:
+          username: "admin"
+          password: "molecule-admin-password"
+        status_code: 200
+
+    - name: "Check the configuration and the service"
+      vars:
+        env: "{{ forgeshelf_env.content | ansible.builtin.b64decode }}"
+        escaped_line: |-
+          MOLECULE_ESCAPING="value with \"quotes\" and a \\ backslash"
+        decoded_line: |-
+          MOLECULE_ESCAPING=value with "quotes" and a \ backslash
+      ansible.builtin.assert:
+        that:
+          - "'FORGESHELF_PUBLIC_URL=\"https://packages.example.org\"' in env"
+          - "'JWT_SECRET_FILE=\"/etc/forgeshelf-test/jwt\"' in env"
+          - "env is not ansible.builtin.regex('(?m)^JWT_SECRET=')"
+          - "escaped_line in env.splitlines()"
+          - "decoded_line in forgeshelf_environ.stdout_lines"
+          - "'RUST_LOG=\"debug\"' in env"
+          - "'FORGESHELF_CACHE_MAX_SIZE' not in env"
+          - "forgeshelf_unit.status.ActiveState == 'active'"
+          - "forgeshelf_unit.status.UnitFileState == 'enabled'"
+          - "forgeshelf_unit.status.RestartUSec == '10s'"
+          - "forgeshelf_env_stat.stat.mode == '0640'"
+          - "forgeshelf_env_stat.stat.gr_name == 'forgeshelf'"
+          - "forgeshelf_gate.results | selectattr('stat.exists') | list | length == 0"

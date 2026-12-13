@@ -3,5 +3,21 @@
   "extends": [
     "github>plopoyop/renovate-config",
     "helpers:pinGitHubActionDigests"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "roles/install/defaults/main.yml",
+        "roles/install/README.md"
+      ],
+      "matchStrings": [
+        "forgeshelf_version:\\s*(?<quote>\")?(?<currentValue>[0-9\\.]+)\"?"
+      ],
+      "depNameTemplate": "Forgeshelf/forgeshelf",
+      "autoReplaceStringTemplate": "forgeshelf_version: {{#if quote}}\"{{newValue}}\"{{else}}{{newValue}}{{/if}}",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.*)$"
+    }
   ]
 }
