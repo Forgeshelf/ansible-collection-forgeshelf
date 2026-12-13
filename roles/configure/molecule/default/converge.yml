@@ -1,0 +1,23 @@
+---
+- name: "Converge"
+  hosts: "all"
+  gather_facts: false
+  vars:
+    forgeshelf_api_password: "molecule-admin-password"
+    forgeshelf_sources_prune: true
+    forgeshelf_sources:
+      - forge: " GitHub "
+        owner: "cli"
+        repo: "cli"
+        formats: ["rpm", "deb"]
+        architectures: ["amd64", "x86_64"]
+        keep_releases: 3
+      - owner: "Forgeshelf"
+        repo: "forgeshelf.git"
+        formats: ["deb"]
+        include_prereleases: true
+        poll_interval: 7200
+  tasks:
+    - name: "Import role"
+      ansible.builtin.import_role:
+        name: "forgeshelf.forgeshelf.configure"

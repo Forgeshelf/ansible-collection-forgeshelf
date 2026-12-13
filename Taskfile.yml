@@ -2,7 +2,7 @@
 version: "3"
 
 vars:
-  ROLES_LIST: ["install"]
+  ROLES_LIST: ["install", "configure"]
 
 tasks:
   default:
@@ -36,6 +36,25 @@ tasks:
     cmds:
       - "yamllint ."
       - "ansible-lint"
+      - "ruff check plugins/ tests/"
+
+  test:modules:
+    desc: "Run the unit tests of the modules"
+    cmds:
+      - "pytest"
+
+  test:sanity:
+    desc: "Run ansible-test sanity (add -- --docker default for every target Python)"
+    cmds:
+      - |
+        dir="$(mktemp -d)"
+        trap 'rm -rf "$dir"' EXIT
+        dest="$dir/ansible_collections/forgeshelf/forgeshelf"
+        mkdir -p "$dest"
+        git ls-files -z -co --exclude-standard --deduplicate \
+          | xargs -0 sh -c 'for f do if [ -e "$f" ] || [ -L "$f" ]; then printf "%s\0" "$f"; fi; done' sh \
+          | xargs -0 cp -P --parents -t "$dest"
+        cd "$dest" && ansible-test sanity --color no {{.CLI_ARGS}}
 
   test:role:*:
     desc: "Run molecule tests on a role"

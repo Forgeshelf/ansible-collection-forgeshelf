@@ -1,0 +1,2 @@
+plugins/modules/forgeshelf_source.py validate-modules:missing-gplv3-license # collection is MPL-2.0
+plugins/modules/forgeshelf_source_info.py validate-modules:missing-gplv3-license # collection is MPL-2.0

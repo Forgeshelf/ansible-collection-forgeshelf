@@ -1,0 +1,79 @@
+---
+- name: "Check the settings"
+  ansible.builtin.assert:
+    that:
+      - "forgeshelf_api_token | length > 0 or forgeshelf_api_password | length > 0"
+      - "forgeshelf_sources is sequence and forgeshelf_sources is not string"
+      - >-
+        forgeshelf_sources | rejectattr('owner', 'defined') | list | length == 0
+        and forgeshelf_sources | rejectattr('repo', 'defined') | list | length == 0
+    fail_msg: >-
+      Set forgeshelf_api_password (or forgeshelf_api_token), and give each entry
+      of forgeshelf_sources an owner and a repo.
+    quiet: true
+
+- name: "Manage the sources"
+  module_defaults:
+    group/forgeshelf.forgeshelf.forgeshelf:
+      url: "{{ forgeshelf_api_url }}"
+      api_username: "{{ omit if forgeshelf_api_token | length > 0 else forgeshelf_api_username }}"
+      api_password: "{{ omit if forgeshelf_api_token | length > 0 else forgeshelf_api_password }}"
+      api_token: "{{ forgeshelf_api_token if forgeshelf_api_token | length > 0 else omit }}"
+      validate_certs: "{{ forgeshelf_api_validate_certs }}"
+  block:
+    # A single sign-in first: wrong credentials fail here, before the server
+    # locks the account after a few failed attempts.
+    - name: "List the sources"  # noqa: args[module] (url comes from module_defaults)
+      forgeshelf.forgeshelf.forgeshelf_source_info:
+      register: "forgeshelf_sources_found"
+
+    - name: "Apply the declared sources"  # noqa: args[module] (url comes from module_defaults)
+      forgeshelf.forgeshelf.forgeshelf_source:
+        forge: "{{ item.forge | default(omit) }}"
+        owner: "{{ item.owner }}"
+        repo: "{{ item.repo }}"
+        state: "{{ item.state | default('present') }}"
+        enabled: "{{ item.enabled | default(omit) }}"
+        formats: "{{ item.formats | default(omit) }}"
+        architectures: "{{ item.architectures | default(omit) }}"
+        include_pattern: "{{ item.include_pattern | default(omit) }}"
+        exclude_pattern: "{{ item.exclude_pattern | default(omit) }}"
+        keep_releases: "{{ item.keep_releases | default(omit) }}"
+        include_prereleases: "{{ item.include_prereleases | default(omit) }}"
+        poll_interval: "{{ item.poll_interval | default(omit) }}"
+      loop: "{{ forgeshelf_sources }}"
+      loop_control:
+        label: "{{ item.forge | default('default forge') }}:{{ item.owner }}/{{ item.repo }}"
+
+    - name: "Remove the undeclared sources"
+      when: "forgeshelf_sources_prune | bool"
+      block:
+        - name: "Reset the declared sources"
+          ansible.builtin.set_fact:
+            forgeshelf_declared_keys: []
+
+        - name: "Collect the declared sources"
+          ansible.builtin.set_fact:
+            forgeshelf_declared_keys: "{{ forgeshelf_declared_keys + [forgeshelf_source_key] }}"
+          loop: "{{ forgeshelf_sources }}"
+          loop_control:
+            label: "{{ forgeshelf_source_key }}"
+          when: "item.state | default('present') == 'present'"
+          vars:
+            forgeshelf_source_key: >-
+              {{ ((item.forge | default('', true) | trim) or forgeshelf_sources_found.forges[0].name) | lower }}/{{
+                 item.owner | trim | lower }}/{{
+                 item.repo | trim | ansible.builtin.regex_replace('([.]git)+$', '') | lower }}
+
+        # By id: a source whose forge is no longer configured has no forge
+        # name to find it by.
+        - name: "Remove a source not in forgeshelf_sources"  # noqa: args[module] (url comes from module_defaults)
+          forgeshelf.forgeshelf.forgeshelf_source:
+            id: "{{ item.id }}"
+            state: "absent"
+          loop: "{{ forgeshelf_sources_found.sources }}"
+          loop_control:
+            label: "{{ forgeshelf_source_key }}"
+          when: "forgeshelf_source_key not in forgeshelf_declared_keys"
+          vars:
+            forgeshelf_source_key: "{{ item.forge | default('', true) | lower }}/{{ item.owner | lower }}/{{ item.repo | lower }}"

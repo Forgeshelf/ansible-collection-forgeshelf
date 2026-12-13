@@ -1,0 +1,28 @@
+---
+- name: "Verify"
+  hosts: "all"
+  gather_facts: false
+  tasks:
+    - name: "List the sources"
+      forgeshelf.forgeshelf.forgeshelf_source_info:
+        url: "http://127.0.0.1:8080"
+        api_username: "admin"
+        api_password: "molecule-admin-password"
+      register: "forgeshelf_found"
+
+    - name: "Check the sources"
+      vars:
+        cli: "{{ forgeshelf_found.sources | selectattr('repo', 'equalto', 'cli') | first }}"
+        shelf: "{{ forgeshelf_found.sources | selectattr('repo', 'equalto', 'forgeshelf') | first }}"
+      ansible.builtin.assert:
+        that:
+          - "forgeshelf_found.sources | length == 2"
+          - "forgeshelf_found.sources | selectattr('repo', 'equalto', 'fzf') | list | length == 0"
+          - "cli.forge == 'GitHub'"
+          - "cli.formats == ['deb', 'rpm']"
+          - "cli.architectures == ['amd64', 'x86_64']"
+          - "cli.keep_releases == 3"
+          - "cli.poll_interval == 3600"
+          - "shelf.formats == ['deb']"
+          - "shelf.include_prereleases"
+          - "shelf.poll_interval == 7200"
