@@ -26,3 +26,29 @@
           - "shelf.formats == ['deb']"
           - "shelf.include_prereleases"
           - "shelf.poll_interval == 7200"
+
+    - name: "List the shelves"
+      forgeshelf.forgeshelf.forgeshelf_shelf_info:
+        url: "http://127.0.0.1:8080"
+        api_username: "admin"
+        api_password: "molecule-admin-password"
+      register: "forgeshelf_shelves_found"
+
+    - name: "Check the shelves"
+      vars:
+        shelves: "{{ forgeshelf_shelves_found.shelves }}"
+        default_apt: "{{ shelves | selectattr('format', 'equalto', 'apt') | selectattr('slug', 'equalto', 'default') | first }}"
+        internal: "{{ shelves | selectattr('slug', 'equalto', 'internal') | first }}"
+        tools: "{{ shelves | selectattr('slug', 'equalto', 'tools') | first }}"
+      ansible.builtin.assert:
+        that:
+          - "shelves | selectattr('slug', 'equalto', 'old') | list | length == 0"
+          - "default_apt.visibility == 'private'"
+          - "default_apt.auto_include"
+          - "internal.name == 'Internal tools'"
+          - "internal.visibility == 'private'"
+          - "not internal.auto_include"
+          - "internal.sources | map(attribute='repo') | sort == ['cli', 'forgeshelf']"
+          - "tools.format == 'rpm'"
+          - "tools.auto_include"
+          - "tools.own_key.fingerprint | length > 0"

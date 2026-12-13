@@ -17,7 +17,7 @@ ansible-galaxy collection install forgeshelf.forgeshelf
 | Role | Description |
 |---|---|
 | [`forgeshelf.forgeshelf.install`](roles/install/README.md) | Install Forgeshelf from its .deb or .rpm package and configure it |
-| [`forgeshelf.forgeshelf.configure`](roles/configure/README.md) | Configure a Forgeshelf server through its API: the sources and their selection rules |
+| [`forgeshelf.forgeshelf.configure`](roles/configure/README.md) | Configure a Forgeshelf server through its API: the sources and their selection rules, and the shelves |
 
 ```yaml
 - name: "Install and configure Forgeshelf"
@@ -36,6 +36,10 @@ ansible-galaxy collection install forgeshelf.forgeshelf
           - owner: "cli"
             repo: "cli"
             formats: ["deb", "rpm"]
+        forgeshelf_shelves:
+          - format: "apt"
+            slug: "default"
+            visibility: "private"
 ```
 
 ## Modules
@@ -44,6 +48,8 @@ ansible-galaxy collection install forgeshelf.forgeshelf
 |---|---|
 | `forgeshelf.forgeshelf.forgeshelf_source` | Manage the sources of a Forgeshelf server |
 | `forgeshelf.forgeshelf.forgeshelf_source_info` | List the sources of a Forgeshelf server |
+| `forgeshelf.forgeshelf.forgeshelf_shelf` | Manage the shelves (repositories) of a Forgeshelf server |
+| `forgeshelf.forgeshelf.forgeshelf_shelf_info` | List the shelves of a Forgeshelf server |
 
 They share their connection options (`url`, `api_username`, `api_password` or `api_token`, `validate_certs`), which can be set once for the `group/forgeshelf.forgeshelf.forgeshelf` action group with `module_defaults`.
 

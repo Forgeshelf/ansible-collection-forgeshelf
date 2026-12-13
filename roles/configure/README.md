@@ -11,6 +11,8 @@ Configure a Forgeshelf server through its API: the sources and their selection r
   - [forgeshelf_api_url](#forgeshelf_api_url)
   - [forgeshelf_api_username](#forgeshelf_api_username)
   - [forgeshelf_api_validate_certs](#forgeshelf_api_validate_certs)
+  - [forgeshelf_shelves](#forgeshelf_shelves)
+  - [forgeshelf_shelves_prune](#forgeshelf_shelves_prune)
   - [forgeshelf_sources](#forgeshelf_sources)
   - [forgeshelf_sources_prune](#forgeshelf_sources_prune)
 - [Dependencies](#dependencies)
@@ -87,6 +89,52 @@ Check the TLS certificate of the server.
 
 ```YAML
 forgeshelf_api_validate_certs: true
+```
+
+### forgeshelf_shelves
+
+Shelves to manage, applied after the sources. Each entry takes the options
+of the forgeshelf.forgeshelf.forgeshelf_shelf module: format and slug, and
+optionally state, name, visibility (required for a new shelf),
+auto_include, sources (forge, owner and repo of existing sources) and
+signing_key.
+
+**_Type:_** list of dict<br />
+
+#### Default value
+
+```YAML
+forgeshelf_shelves: []
+```
+
+#### Example usage
+
+```YAML
+forgeshelf_shelves:
+  - format: "apt"
+    slug: "default"
+    visibility: "private"
+  - format: "apt"
+    slug: "internal"
+    name: "Internal tools"
+    visibility: "private"
+    sources:
+      - owner: "cli"
+        repo: "cli"
+```
+
+### forgeshelf_shelves_prune
+
+Remove the shelves of the server that forgeshelf_shelves does not list,
+with their snapshots, environments and grants. The default shelves and the
+shelves kept for a single source are never removed.
+
+**_Type:_** bool<br />
+
+#### Default value
+
+```YAML
+forgeshelf_shelves_prune: false
 ```
 
 ### forgeshelf_sources

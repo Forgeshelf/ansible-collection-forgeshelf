@@ -5,6 +5,26 @@
   vars:
     forgeshelf_api_password: "molecule-admin-password"
     forgeshelf_sources_prune: true
+    forgeshelf_shelves_prune: true
+    forgeshelf_shelves:
+      - format: "apt"
+        slug: "default"
+        visibility: "private"
+      - format: "apt"
+        slug: "internal"
+        name: "Internal tools"
+        visibility: "private"
+        sources:
+          - owner: "cli"
+            repo: "cli"
+          - forge: "github"
+            owner: "Forgeshelf"
+            repo: "forgeshelf"
+      - format: "rpm"
+        slug: "tools"
+        visibility: "public"
+        auto_include: true
+        signing_key: "own"
     forgeshelf_sources:
       - forge: " GitHub "
         owner: "cli"
