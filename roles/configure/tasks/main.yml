@@ -5,6 +5,8 @@
       - "forgeshelf_api_token | length > 0 or forgeshelf_api_password | length > 0"
       - "forgeshelf_sources is sequence and forgeshelf_sources is not string"
       - "forgeshelf_shelves is sequence and forgeshelf_shelves is not string"
+      - "forgeshelf_notifications is sequence and forgeshelf_notifications is not string"
+      - "forgeshelf_notifications | rejectattr('name', 'defined') | list | length == 0"
       - >-
         forgeshelf_shelves | rejectattr('format', 'defined') | list | length == 0
         and forgeshelf_shelves | rejectattr('slug', 'defined') | list | length == 0
@@ -14,10 +16,11 @@
     fail_msg: >-
       Set forgeshelf_api_password (or forgeshelf_api_token), give each entry
       of forgeshelf_sources an owner and a repo, and each entry of
-      forgeshelf_shelves a format and a slug.
+      forgeshelf_shelves a format and a slug, and each entry of
+      forgeshelf_notifications a name.
     quiet: true
 
-- name: "Manage the sources and the shelves"
+- name: "Manage the sources, the shelves and the notifications"
   module_defaults:
     group/forgeshelf.forgeshelf.forgeshelf:
       url: "{{ forgeshelf_api_url }}"
@@ -126,3 +129,48 @@
           loop_control:
             label: "{{ item.format }}/{{ item.slug }}"
           when: "item.format ~ '/' ~ item.slug not in forgeshelf_declared_shelves"
+
+    - name: "Apply the declared notification channels"  # noqa: args[module] (url comes from module_defaults)
+      forgeshelf.forgeshelf.forgeshelf_notification:
+        name: "{{ item.name }}"
+        state: "{{ item.state | default('present') }}"
+        kind: "{{ item.kind | default(omit) }}"
+        webhook_url: "{{ item.webhook_url | default(omit) }}"
+        secret: "{{ item.secret | default(omit) }}"
+        server: "{{ item.server | default(omit) }}"
+        topic: "{{ item.topic | default(omit) }}"
+        token: "{{ item.token | default(omit) }}"
+        to: "{{ item.to | default(omit) }}"
+        enabled: "{{ item.enabled | default(omit) }}"
+        include_prereleases: "{{ item.include_prereleases | default(omit) }}"
+        sources: "{{ item.sources | default(omit) }}"
+        update_secrets: "{{ item.update_secrets | default(omit) }}"
+      loop: "{{ forgeshelf_notifications }}"
+      loop_control:
+        label: "{{ item.name }}"
+      # The item holds the secret.
+      no_log: "{{ item.secret is defined or item.token is defined }}"
+
+    - name: "Remove the undeclared notification channels"
+      when: "forgeshelf_notifications_prune | bool"
+      block:
+        - name: "List the notification channels"  # noqa: args[module] (url comes from module_defaults)
+          forgeshelf.forgeshelf.forgeshelf_notification_info:
+          register: "forgeshelf_notifications_found"
+
+        - name: "Remove a channel not in forgeshelf_notifications"  # noqa: args[module] (url comes from module_defaults)
+          forgeshelf.forgeshelf.forgeshelf_notification:
+            id: "{{ item.id }}"
+            state: "absent"
+          loop: "{{ forgeshelf_notifications_found.notifications }}"
+          loop_control:
+            label: "{{ item.name }}"
+          when: "item.name | trim not in forgeshelf_declared_channels"
+          vars:
+            forgeshelf_declared_channels: >-
+              {{ forgeshelf_notifications
+                 | selectattr('state', 'undefined')
+                 | ansible.builtin.union(forgeshelf_notifications | selectattr('state', 'defined') | selectattr('state', 'equalto', 'present'))
+                 | map(attribute='name')
+                 | map('trim')
+                 | list }}

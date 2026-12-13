@@ -6,6 +6,25 @@
     forgeshelf_api_password: "molecule-admin-password"
     forgeshelf_sources_prune: true
     forgeshelf_shelves_prune: true
+    forgeshelf_notifications_prune: true
+    forgeshelf_notifications:
+      - name: "Releases"
+        kind: "ntfy"
+        server: "https://ntfy.example.org/"
+        topic: "releases"
+        token: "molecule-ntfy-token"
+        sources:
+          - owner: "cli"
+            repo: "cli"
+      - name: "Deployments"
+        kind: "webhook"
+        webhook_url: "https://hooks.example.org/forgeshelf"
+        secret: "molecule-webhook-secret"
+        include_prereleases: true
+      - name: "Team"
+        kind: "email"
+        to: ["ops@example.org"]
+        enabled: false
     forgeshelf_shelves:
       - format: "apt"
         slug: "default"

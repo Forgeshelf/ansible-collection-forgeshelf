@@ -11,6 +11,8 @@ Configure a Forgeshelf server through its API: the sources and their selection r
   - [forgeshelf_api_url](#forgeshelf_api_url)
   - [forgeshelf_api_username](#forgeshelf_api_username)
   - [forgeshelf_api_validate_certs](#forgeshelf_api_validate_certs)
+  - [forgeshelf_notifications](#forgeshelf_notifications)
+  - [forgeshelf_notifications_prune](#forgeshelf_notifications_prune)
   - [forgeshelf_shelves](#forgeshelf_shelves)
   - [forgeshelf_shelves_prune](#forgeshelf_shelves_prune)
   - [forgeshelf_sources](#forgeshelf_sources)
@@ -89,6 +91,52 @@ Check the TLS certificate of the server.
 
 ```YAML
 forgeshelf_api_validate_certs: true
+```
+
+### forgeshelf_notifications
+
+Notification channels to manage, applied after the shelves, found by name.
+Each entry takes the options of the forgeshelf.forgeshelf.forgeshelf_notification
+module: name, and optionally state, kind (required for a new channel),
+webhook_url, secret, server, topic, token, to, enabled, include_prereleases,
+sources (forge, owner and repo of existing sources; empty for every source)
+and update_secrets. The task of an entry with a secret or a token hides its
+output. Two channels of the same name on the server make the role fail: remove
+one first.
+
+**_Type:_** list of dict<br />
+
+#### Default value
+
+```YAML
+forgeshelf_notifications: []
+```
+
+#### Example usage
+
+```YAML
+forgeshelf_notifications:
+  - name: "Releases"
+    kind: "ntfy"
+    server: "https://ntfy.sh"
+    topic: "example-releases"
+    token: "{{ vault_ntfy_token }}"
+  - name: "Team"
+    kind: "email"
+    to: ["ops@example.org"]
+```
+
+### forgeshelf_notifications_prune
+
+Remove the notification channels whose name forgeshelf_notifications does
+not list.
+
+**_Type:_** bool<br />
+
+#### Default value
+
+```YAML
+forgeshelf_notifications_prune: false
 ```
 
 ### forgeshelf_shelves
