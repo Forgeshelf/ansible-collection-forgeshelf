@@ -15,6 +15,7 @@
 
 **Merged pull requests:**
 
+- feat: manage the notification channels [\#5](https://github.com/Forgeshelf/ansible-collection-forgeshelf/pull/5) ([plopoyop](https://github.com/plopoyop))
 - feat: manage the shelves [\#4](https://github.com/Forgeshelf/ansible-collection-forgeshelf/pull/4) ([plopoyop](https://github.com/plopoyop))
 
 
