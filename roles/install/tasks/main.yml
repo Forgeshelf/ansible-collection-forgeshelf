@@ -1,0 +1,91 @@
+---
+- name: "Check the platform"
+  ansible.builtin.assert:
+    that:
+      - "ansible_facts['os_family'] in ['Debian', 'RedHat']"
+      - "ansible_facts['architecture'] in forgeshelf_deb_arch"
+    fail_msg: >-
+      Forgeshelf packages exist for the Debian and RedHat families on x86_64
+      and aarch64, not {{ ansible_facts['os_family'] }}
+      {{ ansible_facts['architecture'] }}.
+    quiet: true
+
+- name: "Check that forgeshelf_config is a dictionary"
+  ansible.builtin.assert:
+    that: "forgeshelf_config is mapping"
+    fail_msg: "forgeshelf_config must be a dictionary of NAME: value settings."
+    quiet: true
+
+- name: "Check the settings"
+  ansible.builtin.assert:
+    that: "item.test"
+    fail_msg: "{{ item.msg }}"
+    quiet: true
+  loop:
+    - test: "{{ forgeshelf_version is ansible.builtin.match('^[0-9]+[.][0-9]+[.][0-9]+$') and forgeshelf_version is ansible.builtin.version('0.2.1', '>=') }}"
+      msg: "forgeshelf_version must be a version such as 0.2.1, without a v; packages exist from 0.2.1."
+    - test: "{{ forgeshelf_service_state in ['started', 'stopped'] }}"
+      msg: "forgeshelf_service_state must be started or stopped."
+    - test: "{{ forgeshelf_config | ansible.builtin.dict2items | rejectattr('key', 'ansible.builtin.match', '^[A-Za-z_][A-Za-z0-9_]*$') | list | length == 0 }}"
+      msg: "The keys of forgeshelf_config must be environment variable names."
+    - test: >-
+        {{ forgeshelf_config.values() | reject('none') | map('string')
+           | select('ansible.builtin.regex', forgeshelf_control_characters) | list | length == 0 }}
+      msg: "The values of forgeshelf_config may not contain control characters such as newlines."
+    - test: >-
+        {{ forgeshelf_file_replaced | select('in', forgeshelf_config)
+           | map('ansible.builtin.extract', forgeshelf_config) | reject('none') | list | length == 0 }}
+      msg: "A setting given as NAME_FILE must not also be given as NAME (the server refuses both)."
+    - test: "{{ forgeshelf_config.get('JWT_SECRET') is none or forgeshelf_config['JWT_SECRET'] | string | trim | length >= 32 }}"
+      msg: "JWT_SECRET must hold at least 32 characters (use null to keep the generated one)."
+    - test: "{{ forgeshelf_config.get('FORGESHELF_ADMIN_PASSWORD') is none or forgeshelf_config['FORGESHELF_ADMIN_PASSWORD'] | string | trim | length > 0 }}"
+      msg: "FORGESHELF_ADMIN_PASSWORD may not be empty (use null to keep the generated one)."
+  loop_control:
+    label: "{{ item.msg }}"
+
+# Also in check mode: the apt module and package_facts need it to run.
+- name: "Install the apt bindings used to list the packages"
+  ansible.builtin.apt:
+    name: "python3-apt"
+  check_mode: false
+  when: "ansible_facts['os_family'] == 'Debian'"
+
+- name: "Gather installed packages"
+  ansible.builtin.package_facts:
+    manager: "auto"
+
+- name: "Configure the systemd unit"
+  ansible.builtin.import_tasks: "service.yml"
+
+- name: "Install the package"
+  ansible.builtin.import_tasks: "install.yml"
+
+- name: "Configure Forgeshelf"
+  ansible.builtin.import_tasks: "configure.yml"
+
+- name: "Allow the first start"
+  ansible.builtin.import_tasks: "first_start.yml"
+
+- name: "Apply pending restarts"
+  ansible.builtin.meta: "flush_handlers"
+
+- name: "Set the service state"
+  ansible.builtin.systemd_service:
+    name: "forgeshelf"
+    enabled: "{{ forgeshelf_service_enabled }}"
+    state: "{{ forgeshelf_service_state }}"
+  when: "not (ansible_check_mode and 'forgeshelf' not in ansible_facts['packages'])"
+
+- name: "Wait for the server to answer"
+  ansible.builtin.uri:
+    url: "{{ forgeshelf_health_url }}"
+    status_code: 200
+  register: "forgeshelf_health"
+  until: "forgeshelf_health.status == 200"
+  retries: 30
+  delay: 2
+  changed_when: false
+  when:
+    - "forgeshelf_health_check | bool"
+    - "forgeshelf_service_state == 'started'"
+    - "not ansible_check_mode"

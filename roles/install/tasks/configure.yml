@@ -1,0 +1,16 @@
+---
+- name: "Set the configuration"
+  ansible.builtin.lineinfile:
+    path: "{{ forgeshelf_env_file }}"
+    regexp: "^#?{{ item.key }}="
+    line: "{{ item.key }}={{ item.value | string | ansible.builtin.to_json(ensure_ascii=False) }}"
+    state: "{{ 'absent' if item.value is none else 'present' }}"
+    owner: "root"
+    group: "forgeshelf"
+    mode: "0640"
+  loop: "{{ forgeshelf_effective_config | ansible.builtin.dict2items }}"
+  loop_control:
+    label: "{{ item.key }}"
+  no_log: true
+  notify: "Restart Forgeshelf"
+  when: "not (ansible_check_mode and 'forgeshelf' not in ansible_facts['packages'])"

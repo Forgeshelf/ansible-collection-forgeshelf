@@ -1,0 +1,5 @@
+# {{ ansible_managed }}
+[Service]
+{% for name, value in forgeshelf_service_overrides | dictsort %}
+{{ name }}={{ value }}
+{% endfor %}

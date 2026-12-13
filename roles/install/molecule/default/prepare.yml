@@ -1,0 +1,10 @@
+---
+- name: "Prepare"
+  hosts: "all"
+  gather_facts: true
+  tasks:
+    - name: "Remove python3-apt, absent from minimal Debian images"
+      ansible.builtin.apt:
+        name: "python3-apt"
+        state: "absent"
+      when: "ansible_facts['os_family'] == 'Debian'"

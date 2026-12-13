@@ -12,6 +12,23 @@ Ansible collection to install and configure [Forgeshelf](https://github.com/Forg
 ansible-galaxy collection install forgeshelf.forgeshelf
 ```
 
+## Roles
+
+| Role | Description |
+|---|---|
+| [`forgeshelf.forgeshelf.install`](roles/install/README.md) | Install Forgeshelf from its .deb or .rpm package and configure it |
+
+```yaml
+- name: "Install Forgeshelf"
+  hosts: "packages"
+  become: true
+  roles:
+    - role: "forgeshelf.forgeshelf.install"
+      vars:
+        forgeshelf_config:
+          FORGESHELF_PUBLIC_URL: "https://packages.example.org"
+```
+
 ## Development
 
 This project uses [devbox](https://www.jetify.com/devbox):

@@ -1,0 +1,73 @@
+---
+- name: "Refuse a downgrade"
+  ansible.builtin.assert:
+    that: "ansible_facts['packages']['forgeshelf'][0]['version'] is ansible.builtin.version(forgeshelf_version, '<=')"
+    fail_msg: >-
+      Forgeshelf {{ ansible_facts['packages']['forgeshelf'][0]['version'] }} is
+      installed, newer than forgeshelf_version {{ forgeshelf_version }}.
+    quiet: true
+  when: "'forgeshelf' in ansible_facts['packages']"
+
+- name: "Report the pending installation"
+  ansible.builtin.debug:
+    msg: "Forgeshelf {{ forgeshelf_version }} would be installed."
+  changed_when: true
+  when:
+    - "ansible_check_mode"
+    - "forgeshelf_install_pending"
+
+- name: "Install Forgeshelf {{ forgeshelf_version }}"
+  when:
+    - "not ansible_check_mode"
+    - "forgeshelf_install_pending"
+  block:
+    - name: "Create the download directory"
+      ansible.builtin.file:
+        path: "{{ forgeshelf_download_dir }}"
+        state: "directory"
+        owner: "root"
+        group: "root"
+        mode: "0700"
+
+    - name: "Download the package"
+      ansible.builtin.get_url:
+        url: "{{ forgeshelf_release_url }}/{{ forgeshelf_package_file }}"
+        dest: "{{ forgeshelf_download_dir }}/{{ forgeshelf_package_file }}"
+        checksum: "sha256:{{ forgeshelf_release_url }}/SHA256SUMS"
+        owner: "root"
+        group: "root"
+        mode: "0600"
+
+    - name: "Install the downloaded package"
+      block:
+        # no_log: the package prints the generated administrator password. The
+        # package is checked against SHA256SUMS above; the rpm is not signed.
+        - name: "Install the package (rpm)"
+          ansible.builtin.dnf:
+            name: "{{ forgeshelf_download_dir }}/{{ forgeshelf_package_file }}"
+            state: "present"
+            disable_gpg_check: true
+          no_log: true
+          when: "ansible_facts['os_family'] == 'RedHat'"
+
+        - name: "Install the package (deb)"
+          ansible.builtin.apt:
+            deb: "{{ forgeshelf_download_dir }}/{{ forgeshelf_package_file }}"
+            update_cache: true
+            cache_valid_time: 3600
+          no_log: true
+          when: "ansible_facts['os_family'] == 'Debian'"
+
+      rescue:
+        - name: "Report the failed installation"
+          ansible.builtin.fail:
+            msg: >-
+              Installing {{ forgeshelf_package_file }} failed. Its output is
+              hidden because the package prints the administrator password:
+              install it by hand on the host to see the error.
+
+  always:
+    - name: "Remove the downloaded package"
+      ansible.builtin.file:
+        path: "{{ forgeshelf_download_dir }}"
+        state: "absent"

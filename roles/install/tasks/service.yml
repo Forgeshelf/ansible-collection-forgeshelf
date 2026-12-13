@@ -1,0 +1,59 @@
+---
+- name: "Create the drop-in directory"
+  ansible.builtin.file:
+    path: "{{ forgeshelf_dropin_dir }}"
+    state: "directory"
+    owner: "root"
+    group: "root"
+    mode: "0755"
+
+- name: "Write the service drop-in"
+  ansible.builtin.template:
+    src: "override.conf.j2"
+    dest: "{{ forgeshelf_dropin_dir }}/ansible.conf"
+    owner: "root"
+    group: "root"
+    mode: "0644"
+  register: "forgeshelf_dropin_written"
+  when: "forgeshelf_service_overrides | length > 0"
+  notify: "Restart Forgeshelf"
+
+- name: "Remove the service drop-in"
+  ansible.builtin.file:
+    path: "{{ forgeshelf_dropin_dir }}/ansible.conf"
+    state: "absent"
+  register: "forgeshelf_dropin_removed"
+  when: "forgeshelf_service_overrides | length == 0"
+  notify: "Restart Forgeshelf"
+
+# The package starts the service as soon as it is installed: hold that start
+# back until the configuration is written.
+- name: "Hold back the first start"
+  when: "'forgeshelf' not in ansible_facts['packages']"
+  block:
+    - name: "Create the first start flag"
+      ansible.builtin.copy:
+        content: ""
+        dest: "{{ forgeshelf_first_start_flag }}"
+        owner: "root"
+        group: "root"
+        mode: "0600"
+
+    - name: "Write the first start drop-in"
+      ansible.builtin.copy:
+        content: |
+          [Unit]
+          ConditionPathExists=!{{ forgeshelf_first_start_flag }}
+        dest: "{{ forgeshelf_dropin_dir }}/ansible-first-start.conf"
+        owner: "root"
+        group: "root"
+        mode: "0644"
+      register: "forgeshelf_first_start_dropin"
+
+- name: "Reload systemd"
+  ansible.builtin.systemd_service:
+    daemon_reload: true
+  when: >-
+    forgeshelf_dropin_written is changed
+    or forgeshelf_dropin_removed is changed
+    or forgeshelf_first_start_dropin is changed

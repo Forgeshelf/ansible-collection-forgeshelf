@@ -1,0 +1,30 @@
+---
+- name: "Converge"
+  hosts: "all"
+  gather_facts: true
+  vars:
+    forgeshelf_config:
+      FORGESHELF_PUBLIC_URL: "https://packages.example.org"
+      FORGESHELF_ADMIN_PASSWORD: "molecule-admin-password"
+      JWT_SECRET_FILE: "/etc/forgeshelf-test/jwt"
+      MOLECULE_ESCAPING: "value with \"quotes\" and a \\ backslash"
+      RUST_LOG: "debug"
+      FORGESHELF_CACHE_MAX_SIZE: null
+    forgeshelf_service_overrides:
+      RestartSec: "10"
+  pre_tasks:
+    - name: "Create the test secret directory"
+      ansible.builtin.file:
+        path: "/etc/forgeshelf-test"
+        state: "directory"
+        mode: "0755"
+
+    - name: "Write the JWT secret file"
+      ansible.builtin.copy:
+        content: "molecule-jwt-secret-of-at-least-32-characters"
+        dest: "/etc/forgeshelf-test/jwt"
+        mode: "0644"
+  tasks:
+    - name: "Import role"
+      ansible.builtin.import_role:
+        name: "forgeshelf.forgeshelf.install"
