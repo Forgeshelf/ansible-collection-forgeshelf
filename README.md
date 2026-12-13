@@ -17,9 +17,10 @@ ansible-galaxy collection install forgeshelf.forgeshelf
 | Role | Description |
 |---|---|
 | [`forgeshelf.forgeshelf.install`](roles/install/README.md) | Install Forgeshelf from its .deb or .rpm package and configure it |
+| [`forgeshelf.forgeshelf.configure`](roles/configure/README.md) | Configure a Forgeshelf server through its API: the sources and their selection rules |
 
 ```yaml
-- name: "Install Forgeshelf"
+- name: "Install and configure Forgeshelf"
   hosts: "packages"
   become: true
   roles:
@@ -27,6 +28,14 @@ ansible-galaxy collection install forgeshelf.forgeshelf
       vars:
         forgeshelf_config:
           FORGESHELF_PUBLIC_URL: "https://packages.example.org"
+          FORGESHELF_ADMIN_PASSWORD: "{{ vault_forgeshelf_admin_password }}"
+    - role: "forgeshelf.forgeshelf.configure"
+      vars:
+        forgeshelf_api_password: "{{ vault_forgeshelf_admin_password }}"
+        forgeshelf_sources:
+          - owner: "cli"
+            repo: "cli"
+            formats: ["deb", "rpm"]
 ```
 
 ## Modules

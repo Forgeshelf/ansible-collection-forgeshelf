@@ -1,0 +1,21 @@
+---
+- name: "Prepare"
+  hosts: "all"
+  gather_facts: true
+  tasks:
+    - name: "Install Forgeshelf"
+      ansible.builtin.import_role:
+        name: "forgeshelf.forgeshelf.install"
+      vars:
+        forgeshelf_config:
+          FORGESHELF_ADMIN_PASSWORD: "molecule-admin-password"
+          FORGESHELF_POLLING: "0"
+
+    - name: "Create a source that forgeshelf_sources does not declare"
+      forgeshelf.forgeshelf.forgeshelf_source:
+        url: "http://127.0.0.1:8080"
+        api_username: "admin"
+        api_password: "molecule-admin-password"
+        owner: "junegunn"
+        repo: "fzf"
+        formats: ["deb"]

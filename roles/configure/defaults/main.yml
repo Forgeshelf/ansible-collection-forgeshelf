@@ -1,0 +1,62 @@
+---
+# @var forgeshelf_api_url
+# @var forgeshelf_api_url:type: string
+# @var forgeshelf_api_url:description: >
+# Address of the Forgeshelf server, reached from the host the role runs on.
+# The default is the server installed by forgeshelf.forgeshelf.install on the
+# same host.
+forgeshelf_api_url: "http://127.0.0.1:8080"
+
+# @var forgeshelf_api_username
+# @var forgeshelf_api_username:type: string
+# @var forgeshelf_api_username:description: >
+# Account the role signs in with, with forgeshelf_api_password.
+forgeshelf_api_username: "admin"
+
+# @var forgeshelf_api_password
+# @var forgeshelf_api_password:type: string
+# @var forgeshelf_api_password:description: >
+# Password of forgeshelf_api_username. Required unless forgeshelf_api_token
+# is set.
+forgeshelf_api_password: ""
+
+# @var forgeshelf_api_token
+# @var forgeshelf_api_token:type: string
+# @var forgeshelf_api_token:description: >
+# Session token used instead of forgeshelf_api_username and
+# forgeshelf_api_password.
+forgeshelf_api_token: ""
+
+# @var forgeshelf_api_validate_certs
+# @var forgeshelf_api_validate_certs:type: bool
+# @var forgeshelf_api_validate_certs:description: >
+# Check the TLS certificate of the server.
+forgeshelf_api_validate_certs: true
+
+# @var forgeshelf_sources
+# @var forgeshelf_sources:type: list of dict
+# @var forgeshelf_sources:description: >
+# Sources to manage. Each entry takes the options of the
+# forgeshelf.forgeshelf.forgeshelf_source module: owner and repo, and
+# optionally forge, state, enabled, formats (required for a new source),
+# architectures, include_pattern, exclude_pattern, keep_releases,
+# include_prereleases and poll_interval.
+# @var forgeshelf_sources:example: >
+# forgeshelf_sources:
+#   - owner: "cli"
+#     repo: "cli"
+#     formats: ["deb", "rpm"]
+#     keep_releases: 5
+#   - forge: "codeberg"
+#     owner: "forgejo"
+#     repo: "forgejo"
+#     formats: ["deb"]
+forgeshelf_sources: []
+
+# @var forgeshelf_sources_prune
+# @var forgeshelf_sources_prune:type: bool
+# @var forgeshelf_sources_prune:description: >
+# Remove the sources of the server that forgeshelf_sources does not list,
+# with their releases, including those of a forge no longer configured. With
+# an empty forgeshelf_sources, every source is removed.
+forgeshelf_sources_prune: false
