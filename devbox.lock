@@ -484,6 +484,118 @@
         }
       }
     },
+    "python314Packages.pytest@9.1.1": {
+      "last_modified": "2026-12-11T21:24:11Z",
+      "resolved": "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#python314Packages.pytest",
+      "source": "devbox-search",
+      "version": "9.1.1",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/m132w98hq55bz6apnrl554q6ghpb57pc-python3.14-pytest-9.1.1",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/kc46cpbsyicm8s389shnhpghmlgggpz8-python3.14-pytest-9.1.1-dist"
+            },
+            {
+              "name": "testout",
+              "path": "/nix/store/7gkk3kdnh1bc9v6j718qvvfdqc2jb61r-python3.14-pytest-9.1.1-testout"
+            }
+          ],
+          "store_path": "/nix/store/m132w98hq55bz6apnrl554q6ghpb57pc-python3.14-pytest-9.1.1"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/1gh1n7snhh2x7hx0gn4dw6xr5f7wpj23-python3.14-pytest-9.1.1",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/lz7m4v4xbhb8mvzb883fwl06br4zsvr0-python3.14-pytest-9.1.1-dist"
+            },
+            {
+              "name": "testout",
+              "path": "/nix/store/rk71pgiyx0vrlngwzx2rm8zcllr35j0k-python3.14-pytest-9.1.1-testout"
+            }
+          ],
+          "store_path": "/nix/store/1gh1n7snhh2x7hx0gn4dw6xr5f7wpj23-python3.14-pytest-9.1.1"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/9fkgiyhry8cx0qb9z79z90z3l04hdy1a-python3.14-pytest-9.1.1",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/sc5shrhrq5fmcwyjxpn139qn39cb0mzm-python3.14-pytest-9.1.1-dist"
+            },
+            {
+              "name": "testout",
+              "path": "/nix/store/0y2n8dsa6b44k06jmhws86jdr12glg7h-python3.14-pytest-9.1.1-testout"
+            }
+          ],
+          "store_path": "/nix/store/9fkgiyhry8cx0qb9z79z90z3l04hdy1a-python3.14-pytest-9.1.1"
+        }
+      }
+    },
+    "python314Packages.ruff@0.17.4": {
+      "last_modified": "2026-12-11T21:24:11Z",
+      "resolved": "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#python314Packages.ruff",
+      "source": "devbox-search",
+      "version": "0.17.4",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/v5d395ngnyc1liswlw9fm3z59lmi52l7-python3.14-ruff-0.17.4",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/myrwggjnlz0c88sbijapc7bd5f0snkiv-python3.14-ruff-0.17.4-dist"
+            }
+          ],
+          "store_path": "/nix/store/v5d395ngnyc1liswlw9fm3z59lmi52l7-python3.14-ruff-0.17.4"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/j56gh0rbm7zn1gnfgzbv22897phi30cm-python3.14-ruff-0.17.4",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/bnvq6p29z0lflpmqa0vravkf38mj2afp-python3.14-ruff-0.17.4-dist"
+            }
+          ],
+          "store_path": "/nix/store/j56gh0rbm7zn1gnfgzbv22897phi30cm-python3.14-ruff-0.17.4"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/b49mf44d6caac1lw9yavlppqwakxb04c-python3.14-ruff-0.17.4",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/ai46cl0cg5pw25xmbxl2vw7rgdxji4b0-python3.14-ruff-0.17.4-dist"
+            }
+          ],
+          "store_path": "/nix/store/b49mf44d6caac1lw9yavlppqwakxb04c-python3.14-ruff-0.17.4"
+        }
+      }
+    },
     "python314Packages.yamllint@1.38.0": {
       "last_modified": "2026-12-11T21:24:11Z",
       "resolved": "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#python314Packages.yamllint",
