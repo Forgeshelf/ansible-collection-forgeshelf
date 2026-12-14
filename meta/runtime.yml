@@ -3,6 +3,10 @@ requires_ansible: ">=2.19.0"
 
 action_groups:
   forgeshelf:
+    - "forgeshelf_environment"
+    - "forgeshelf_environment_info"
+    - "forgeshelf_group_rule"
+    - "forgeshelf_group_rule_info"
     - "forgeshelf_notification"
     - "forgeshelf_notification_info"
     - "forgeshelf_shelf"

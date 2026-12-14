@@ -1,3 +1,7 @@
+plugins/modules/forgeshelf_environment.py validate-modules:missing-gplv3-license # collection is MPL-2.0
+plugins/modules/forgeshelf_environment_info.py validate-modules:missing-gplv3-license # collection is MPL-2.0
+plugins/modules/forgeshelf_group_rule.py validate-modules:missing-gplv3-license # collection is MPL-2.0
+plugins/modules/forgeshelf_group_rule_info.py validate-modules:missing-gplv3-license # collection is MPL-2.0
 plugins/modules/forgeshelf_notification.py validate-modules:missing-gplv3-license # collection is MPL-2.0
 plugins/modules/forgeshelf_notification_info.py validate-modules:missing-gplv3-license # collection is MPL-2.0
 plugins/modules/forgeshelf_shelf.py validate-modules:missing-gplv3-license # collection is MPL-2.0

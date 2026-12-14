@@ -167,20 +167,16 @@ from ansible_collections.forgeshelf.forgeshelf.plugins.module_utils.forgeshelf_c
 )
 from ansible_collections.forgeshelf.forgeshelf.plugins.module_utils.forgeshelf_client.shelf import (
     SHELF_FORMATS,
-    find_shelf,
-    list_shelves,
 )
-from ansible_collections.forgeshelf.forgeshelf.plugins.module_utils.forgeshelf_client.source import (
-    find_forge,
-    find_source,
-    list_forges,
-    list_sources,
+from ansible_collections.forgeshelf.forgeshelf.plugins.module_utils.forgeshelf_client.target import (
+    LEVELS,
+    OBJECTS,
+    Targets,
+    misplaced_fields,
 )
 from ansible_collections.forgeshelf.forgeshelf.plugins.module_utils.forgeshelf_client.user import (
-    LEVELS,
     MAX_PASSWORD_LEN,
     MIN_PASSWORD_LEN,
-    OBJECTS,
     ROLES,
     create_user,
     find_user,
@@ -194,9 +190,6 @@ from ansible_collections.forgeshelf.forgeshelf.plugins.module_utils.forgeshelf_c
     valid_password,
     valid_username,
 )
-
-SHELF_FIELDS = ("format", "slug")
-SOURCE_FIELDS = ("forge", "owner", "repo")
 
 
 def argument_spec():
@@ -236,14 +229,9 @@ def check_options(module):
     if params["password"] is not None and not valid_password(params["password"]):
         module.fail_json(msg=f"password must be {MIN_PASSWORD_LEN} to {MAX_PASSWORD_LEN} characters")
     for grant in params["grants"] or []:
-        given = {f for f in SHELF_FIELDS + SOURCE_FIELDS if grant[f] is not None}
-        allowed = {"instance": set(), "shelf": set(SHELF_FIELDS), "source": set(SOURCE_FIELDS)}[grant["object"]]
-        if given - allowed:
-            module.fail_json(msg=f"{', '.join(sorted(given - allowed))} do not apply to a grant on {grant['object']}")
-        if grant["object"] == "shelf" and not (grant["format"] and grant["slug"]):
-            module.fail_json(msg="a grant on a shelf needs its format and slug")
-        if grant["object"] == "source" and not (grant["owner"] and grant["repo"]):
-            module.fail_json(msg="a grant on a source needs its owner and repo")
+        problem = misplaced_fields(grant)
+        if problem:
+            module.fail_json(msg=f"Grant: {problem}")
 
 
 def check_signed_in_account(module, user, body, updated):
@@ -258,27 +246,16 @@ def check_signed_in_account(module, user, body, updated):
 
 def desired_grants(module, client):
     """The grants option as the server takes them, with the ids of their shelves and sources."""
-    wanted = module.params["grants"]
-    shelves = list_shelves(client) if any(g["object"] == "shelf" for g in wanted) else []
-    has_sources = any(g["object"] == "source" for g in wanted)
-    forges = list_forges(client) if has_sources else []
-    sources = list_sources(client) if has_sources else []
+    targets = Targets(client)
     grants, missing = [], []
-    for g in wanted:
+    for g in module.params["grants"]:
+        target_id, name = targets.resolve(g)
         if g["object"] == "instance":
             grants.append({"object": "instance", "level": g["level"]})
-            continue
-        if g["object"] == "shelf":
-            target = find_shelf(shelves, g["format"], g["slug"].strip())
-            name = f"shelf {g['format']}/{g['slug'].strip()}"
-        else:
-            forge = find_forge(forges, g["forge"])
-            target = find_source(sources, forge["id"], g["owner"], g["repo"]) if forge else None
-            name = f"source {g['forge'] or 'default forge'}:{g['owner']}/{g['repo']}"
-        if target is None:
+        elif target_id is None:
             missing.append(name)
         else:
-            grants.append({"object": g["object"], "id": target["id"], "level": g["level"]})
+            grants.append({"object": g["object"], "id": target_id, "level": g["level"]})
     if missing and not module.check_mode:
         module.fail_json(msg=f"Unknown {', '.join(missing)}")
     if missing:
