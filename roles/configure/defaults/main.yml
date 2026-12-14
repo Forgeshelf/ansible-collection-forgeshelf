@@ -146,3 +146,53 @@ forgeshelf_notifications_prune: false
 #   - username: "bob"
 #     disabled: true
 forgeshelf_users: []
+
+# @var forgeshelf_environments
+# @var forgeshelf_environments:type: list of dict
+# @var forgeshelf_environments:description: >
+# Environments to manage, applied after the shelves. Each entry takes the
+# options of the forgeshelf.forgeshelf.forgeshelf_environment module: format
+# and slug of the shelf, name, and optionally channel, state and promote.
+# @var forgeshelf_environments:example: >
+# forgeshelf_environments:
+#   - format: "apt"
+#     slug: "internal"
+#     name: "prod"
+#   - format: "apt"
+#     slug: "internal"
+#     name: "staging"
+#     promote: true
+forgeshelf_environments: []
+
+# @var forgeshelf_environments_prune
+# @var forgeshelf_environments_prune:type: bool
+# @var forgeshelf_environments_prune:description: >
+# Remove the environments, of every shelf, that forgeshelf_environments does
+# not list. Their clients then get 404.
+forgeshelf_environments_prune: false
+
+# @var forgeshelf_group_rules
+# @var forgeshelf_group_rules:type: list of dict
+# @var forgeshelf_group_rules:description: >
+# Group rules to manage, applied last. Each entry takes the options of the
+# forgeshelf.forgeshelf.forgeshelf_group_rule module: provider, group, and
+# either role (admin) or object and level, with format and slug for a shelf,
+# or forge, owner and repo for a source; optionally state.
+# @var forgeshelf_group_rules:example: >
+# forgeshelf_group_rules:
+#   - provider: "oidc"
+#     group: "ops"
+#     role: "admin"
+#   - provider: "oidc"
+#     group: "dev"
+#     object: "shelf"
+#     format: "apt"
+#     slug: "internal"
+#     level: "maintain"
+forgeshelf_group_rules: []
+
+# @var forgeshelf_group_rules_prune
+# @var forgeshelf_group_rules_prune:type: bool
+# @var forgeshelf_group_rules_prune:description: >
+# Remove the group rules that forgeshelf_group_rules does not list.
+forgeshelf_group_rules_prune: false

@@ -9,6 +9,15 @@
       - "forgeshelf_notifications | rejectattr('name', 'defined') | list | length == 0"
       - "forgeshelf_users is sequence and forgeshelf_users is not string"
       - "forgeshelf_users | rejectattr('username', 'defined') | list | length == 0"
+      - "forgeshelf_environments is sequence and forgeshelf_environments is not string"
+      - >-
+        forgeshelf_environments | rejectattr('format', 'defined') | list | length == 0
+        and forgeshelf_environments | rejectattr('slug', 'defined') | list | length == 0
+        and forgeshelf_environments | rejectattr('name', 'defined') | list | length == 0
+      - "forgeshelf_group_rules is sequence and forgeshelf_group_rules is not string"
+      - >-
+        forgeshelf_group_rules | rejectattr('provider', 'defined') | list | length == 0
+        and forgeshelf_group_rules | rejectattr('group', 'defined') | list | length == 0
       - >-
         forgeshelf_shelves | rejectattr('format', 'defined') | list | length == 0
         and forgeshelf_shelves | rejectattr('slug', 'defined') | list | length == 0
@@ -19,11 +28,12 @@
       Set forgeshelf_api_password (or forgeshelf_api_token), give each entry
       of forgeshelf_sources an owner and a repo, and each entry of
       forgeshelf_shelves a format and a slug, and each entry of
-      forgeshelf_notifications a name, and each entry of forgeshelf_users
-      a username.
+      forgeshelf_notifications a name, each entry of forgeshelf_users a
+      username, each entry of forgeshelf_environments a format, a slug and a
+      name, and each entry of forgeshelf_group_rules a provider and a group.
     quiet: true
 
-- name: "Manage the sources, the shelves, the notifications and the users"
+- name: "Manage the Forgeshelf configuration"
   module_defaults:
     group/forgeshelf.forgeshelf.forgeshelf:
       url: "{{ forgeshelf_api_url }}"
@@ -133,6 +143,39 @@
             label: "{{ item.format }}/{{ item.slug }}"
           when: "item.format ~ '/' ~ item.slug not in forgeshelf_declared_shelves"
 
+    - name: "Apply the declared environments"  # noqa: args[module] (url comes from module_defaults)
+      forgeshelf.forgeshelf.forgeshelf_environment:
+        format: "{{ item.format }}"
+        slug: "{{ item.slug }}"
+        name: "{{ item.name }}"
+        channel: "{{ item.channel | default(omit) }}"
+        state: "{{ item.state | default('present') }}"
+        promote: "{{ item.promote | default(omit) }}"
+      loop: "{{ forgeshelf_environments }}"
+      loop_control:
+        label: "{{ item.format }}/{{ item.slug }}/{{ item.name }}"
+      register: "forgeshelf_environments_applied"
+
+    - name: "Remove the undeclared environments"
+      when: "forgeshelf_environments_prune | bool"
+      block:
+        - name: "List the environments"  # noqa: args[module] (url comes from module_defaults)
+          forgeshelf.forgeshelf.forgeshelf_environment_info:
+          register: "forgeshelf_environments_found"
+
+        - name: "Remove an environment not in forgeshelf_environments"  # noqa: args[module] (url comes from module_defaults)
+          forgeshelf.forgeshelf.forgeshelf_environment:
+            format: "{{ item.format }}"
+            slug: "{{ item.slug }}"
+            name: "{{ item.name }}"
+            state: "absent"
+          loop: >-
+            {{ forgeshelf_environments_found.environments
+               | rejectattr('id', 'in', forgeshelf_environments_applied.results | map(attribute='environment') | map(attribute='id', default='') | list)
+               | list }}
+          loop_control:
+            label: "{{ item.format }}/{{ item.slug }}/{{ item.name }}"
+
     - name: "Apply the declared notification channels"  # noqa: args[module] (url comes from module_defaults)
       forgeshelf.forgeshelf.forgeshelf_notification:
         name: "{{ item.name }}"
@@ -193,3 +236,40 @@
         label: "{{ item.username }}"
       # The item holds the password.
       no_log: "{{ item.password is defined }}"
+
+    - name: "Apply the declared group rules"  # noqa: args[module] (url comes from module_defaults)
+      forgeshelf.forgeshelf.forgeshelf_group_rule:
+        provider: "{{ item.provider }}"
+        group: "{{ item.group }}"
+        state: "{{ item.state | default('present') }}"
+        role: "{{ item.role | default(omit) }}"
+        object: "{{ item.object | default(omit) }}"
+        level: "{{ item.level | default(omit) }}"
+        format: "{{ item.format | default(omit) }}"
+        slug: "{{ item.slug | default(omit) }}"
+        forge: "{{ item.forge | default(omit) }}"
+        owner: "{{ item.owner | default(omit) }}"
+        repo: "{{ item.repo | default(omit) }}"
+      loop: "{{ forgeshelf_group_rules }}"
+      loop_control:
+        label: "{{ item.provider }}:{{ item.group }}"
+      register: "forgeshelf_group_rules_applied"
+
+    - name: "Remove the undeclared group rules"
+      when: "forgeshelf_group_rules_prune | bool"
+      block:
+        - name: "List the group rules"  # noqa: args[module] (url comes from module_defaults)
+          forgeshelf.forgeshelf.forgeshelf_group_rule_info:
+          register: "forgeshelf_group_rules_found"
+
+        # By id: duplicates of a declared rule go too.
+        - name: "Remove a group rule not in forgeshelf_group_rules"  # noqa: args[module] (url comes from module_defaults)
+          forgeshelf.forgeshelf.forgeshelf_group_rule:
+            id: "{{ item.id }}"
+            state: "absent"
+          loop: >-
+            {{ forgeshelf_group_rules_found.rules
+               | rejectattr('id', 'in', forgeshelf_group_rules_applied.results | map(attribute='rule') | map(attribute='id', default='') | list)
+               | list }}
+          loop_control:
+            label: "{{ item.provider }}:{{ item.group }}"

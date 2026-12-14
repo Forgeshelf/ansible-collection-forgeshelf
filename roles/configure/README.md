@@ -11,6 +11,10 @@ Configure a Forgeshelf server through its API: the sources and their selection r
   - [forgeshelf_api_url](#forgeshelf_api_url)
   - [forgeshelf_api_username](#forgeshelf_api_username)
   - [forgeshelf_api_validate_certs](#forgeshelf_api_validate_certs)
+  - [forgeshelf_environments](#forgeshelf_environments)
+  - [forgeshelf_environments_prune](#forgeshelf_environments_prune)
+  - [forgeshelf_group_rules](#forgeshelf_group_rules)
+  - [forgeshelf_group_rules_prune](#forgeshelf_group_rules_prune)
   - [forgeshelf_notifications](#forgeshelf_notifications)
   - [forgeshelf_notifications_prune](#forgeshelf_notifications_prune)
   - [forgeshelf_shelves](#forgeshelf_shelves)
@@ -93,6 +97,88 @@ Check the TLS certificate of the server.
 
 ```YAML
 forgeshelf_api_validate_certs: true
+```
+
+### forgeshelf_environments
+
+Environments to manage, applied after the shelves. Each entry takes the
+options of the forgeshelf.forgeshelf.forgeshelf_environment module: format
+and slug of the shelf, name, and optionally channel, state and promote.
+
+**_Type:_** list of dict<br />
+
+#### Default value
+
+```YAML
+forgeshelf_environments: []
+```
+
+#### Example usage
+
+```YAML
+forgeshelf_environments:
+  - format: "apt"
+    slug: "internal"
+    name: "prod"
+  - format: "apt"
+    slug: "internal"
+    name: "staging"
+    promote: true
+```
+
+### forgeshelf_environments_prune
+
+Remove the environments, of every shelf, that forgeshelf_environments does
+not list. Their clients then get 404.
+
+**_Type:_** bool<br />
+
+#### Default value
+
+```YAML
+forgeshelf_environments_prune: false
+```
+
+### forgeshelf_group_rules
+
+Group rules to manage, applied last. Each entry takes the options of the
+forgeshelf.forgeshelf.forgeshelf_group_rule module: provider, group, and
+either role (admin) or object and level, with format and slug for a shelf,
+or forge, owner and repo for a source; optionally state.
+
+**_Type:_** list of dict<br />
+
+#### Default value
+
+```YAML
+forgeshelf_group_rules: []
+```
+
+#### Example usage
+
+```YAML
+forgeshelf_group_rules:
+  - provider: "oidc"
+    group: "ops"
+    role: "admin"
+  - provider: "oidc"
+    group: "dev"
+    object: "shelf"
+    format: "apt"
+    slug: "internal"
+    level: "maintain"
+```
+
+### forgeshelf_group_rules_prune
+
+Remove the group rules that forgeshelf_group_rules does not list.
+
+**_Type:_** bool<br />
+
+#### Default value
+
+```YAML
+forgeshelf_group_rules_prune: false
 ```
 
 ### forgeshelf_notifications

@@ -120,3 +120,31 @@
           password: "molecule-bob-password"
         status_code: 401
       no_log: true
+
+    - name: "List the environments"
+      forgeshelf.forgeshelf.forgeshelf_environment_info:
+        url: "http://127.0.0.1:8080"
+        api_username: "admin"
+        api_password: "molecule-admin-password"
+      register: "forgeshelf_environments_found"
+
+    - name: "List the group rules"
+      forgeshelf.forgeshelf.forgeshelf_group_rule_info:
+        url: "http://127.0.0.1:8080"
+        api_username: "admin"
+        api_password: "molecule-admin-password"
+      register: "forgeshelf_group_rules_found"
+
+    - name: "Check the environments and the group rules"
+      vars:
+        environments: "{{ forgeshelf_environments_found.environments }}"
+        rules: "{{ forgeshelf_group_rules_found.rules }}"
+        internal: "{{ forgeshelf_shelves_found.shelves | selectattr('slug', 'equalto', 'internal') | first }}"
+      ansible.builtin.assert:
+        that:
+          - "environments | map(attribute='name') | sort == ['prod', 'staging']"
+          - "environments | selectattr('name', 'equalto', 'staging') | map(attribute='channel') | first == 'prerelease'"
+          - "environments | map(attribute='slug') | unique == ['internal']"
+          - "rules | length == 2"
+          - "rules | selectattr('provider', 'equalto', 'oidc') | map(attribute='role') | first == 'admin'"
+          - "(rules | selectattr('provider', 'equalto', 'github') | first).object_id == internal.id"

@@ -17,7 +17,7 @@ ansible-galaxy collection install forgeshelf.forgeshelf
 | Role | Description |
 |---|---|
 | [`forgeshelf.forgeshelf.install`](roles/install/README.md) | Install Forgeshelf from its .deb or .rpm package and configure it |
-| [`forgeshelf.forgeshelf.configure`](roles/configure/README.md) | Configure a Forgeshelf server through its API: the sources and their selection rules, the shelves, the notification channels and the users |
+| [`forgeshelf.forgeshelf.configure`](roles/configure/README.md) | Configure a Forgeshelf server through its API: the sources and their selection rules, the shelves and their environments, the notification channels, the users and the group rules |
 
 ```yaml
 - name: "Install and configure Forgeshelf"
@@ -54,6 +54,10 @@ ansible-galaxy collection install forgeshelf.forgeshelf
 | `forgeshelf.forgeshelf.forgeshelf_notification_info` | List the notification channels of a Forgeshelf server |
 | `forgeshelf.forgeshelf.forgeshelf_user` | Manage the user accounts of a Forgeshelf server and their grants |
 | `forgeshelf.forgeshelf.forgeshelf_user_info` | List the user accounts of a Forgeshelf server |
+| `forgeshelf.forgeshelf.forgeshelf_environment` | Manage the environments of a shelf, and promote them |
+| `forgeshelf.forgeshelf.forgeshelf_environment_info` | List the environments of the shelves |
+| `forgeshelf.forgeshelf.forgeshelf_group_rule` | Manage the rules giving identity provider groups a role or a grant |
+| `forgeshelf.forgeshelf.forgeshelf_group_rule_info` | List the group rules of a Forgeshelf server |
 
 They share their connection options (`url`, `api_username`, `api_password` or `api_token`, `validate_certs`), which can be set once for the `group/forgeshelf.forgeshelf.forgeshelf` action group with `module_defaults`.
 

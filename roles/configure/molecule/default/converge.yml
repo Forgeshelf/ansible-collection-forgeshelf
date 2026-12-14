@@ -7,6 +7,27 @@
     forgeshelf_sources_prune: true
     forgeshelf_shelves_prune: true
     forgeshelf_notifications_prune: true
+    forgeshelf_environments_prune: true
+    forgeshelf_environments:
+      - format: "apt"
+        slug: "internal"
+        name: "prod"
+      - format: "apt"
+        slug: "internal"
+        name: "staging"
+        channel: "prerelease"
+        promote: true
+    forgeshelf_group_rules_prune: true
+    forgeshelf_group_rules:
+      - provider: "oidc"
+        group: "ops"
+        role: "admin"
+      - provider: "github"
+        group: "example-org/dev"
+        object: "shelf"
+        format: "apt"
+        slug: "internal"
+        level: "maintain"
     forgeshelf_users:
       - username: "alice"
         display_name: "Alice"

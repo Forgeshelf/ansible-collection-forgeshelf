@@ -38,3 +38,22 @@
         name: "Old"
         kind: "webhook"
         webhook_url: "https://hooks.example.org/old"
+
+    - name: "Create an environment that forgeshelf_environments does not declare"
+      forgeshelf.forgeshelf.forgeshelf_environment:
+        url: "http://127.0.0.1:8080"
+        api_username: "admin"
+        api_password: "molecule-admin-password"
+        format: "apt"
+        slug: "default"
+        name: "old"
+
+    - name: "Create a group rule that forgeshelf_group_rules does not declare"
+      forgeshelf.forgeshelf.forgeshelf_group_rule:
+        url: "http://127.0.0.1:8080"
+        api_username: "admin"
+        api_password: "molecule-admin-password"
+        provider: "ldap"
+        group: "legacy"
+        object: "instance"
+        level: "read"
