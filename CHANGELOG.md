@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.1.0](https://github.com/Forgeshelf/ansible-collection-forgeshelf/tree/0.1.0) (2026-12-13)
+## [0.1.0](https://github.com/Forgeshelf/ansible-collection-forgeshelf/tree/0.1.0) (2026-12-14)
 
 [Full Changelog](https://github.com/Forgeshelf/ansible-collection-forgeshelf/compare/2d615eb7e28878a90135c7f689906ab7d3632ce6...0.1.0)
 
@@ -15,6 +15,7 @@
 
 **Merged pull requests:**
 
+- feat: manage the users and their grants [\#6](https://github.com/Forgeshelf/ansible-collection-forgeshelf/pull/6) ([plopoyop](https://github.com/plopoyop))
 - feat: manage the notification channels [\#5](https://github.com/Forgeshelf/ansible-collection-forgeshelf/pull/5) ([plopoyop](https://github.com/plopoyop))
 - feat: manage the shelves [\#4](https://github.com/Forgeshelf/ansible-collection-forgeshelf/pull/4) ([plopoyop](https://github.com/plopoyop))
 
