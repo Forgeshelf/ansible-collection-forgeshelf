@@ -7,6 +7,25 @@
     forgeshelf_sources_prune: true
     forgeshelf_shelves_prune: true
     forgeshelf_notifications_prune: true
+    forgeshelf_users:
+      - username: "alice"
+        display_name: "Alice"
+        password: "molecule-alice-password"
+        grants:
+          - object: "instance"
+            level: "read"
+          - object: "shelf"
+            format: "apt"
+            slug: "internal"
+            level: "admin"
+          - object: "source"
+            owner: "cli"
+            repo: "cli"
+            level: "maintain"
+      - username: "bob"
+        password: "molecule-bob-password"
+        role: "admin"
+        disabled: true
     forgeshelf_notifications:
       - name: "Releases"
         kind: "ntfy"

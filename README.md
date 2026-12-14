@@ -17,7 +17,7 @@ ansible-galaxy collection install forgeshelf.forgeshelf
 | Role | Description |
 |---|---|
 | [`forgeshelf.forgeshelf.install`](roles/install/README.md) | Install Forgeshelf from its .deb or .rpm package and configure it |
-| [`forgeshelf.forgeshelf.configure`](roles/configure/README.md) | Configure a Forgeshelf server through its API: the sources and their selection rules, the shelves and the notification channels |
+| [`forgeshelf.forgeshelf.configure`](roles/configure/README.md) | Configure a Forgeshelf server through its API: the sources and their selection rules, the shelves, the notification channels and the users |
 
 ```yaml
 - name: "Install and configure Forgeshelf"
@@ -52,8 +52,12 @@ ansible-galaxy collection install forgeshelf.forgeshelf
 | `forgeshelf.forgeshelf.forgeshelf_shelf_info` | List the shelves of a Forgeshelf server |
 | `forgeshelf.forgeshelf.forgeshelf_notification` | Manage the notification channels (webhook, ntfy, email) of a Forgeshelf server |
 | `forgeshelf.forgeshelf.forgeshelf_notification_info` | List the notification channels of a Forgeshelf server |
+| `forgeshelf.forgeshelf.forgeshelf_user` | Manage the user accounts of a Forgeshelf server and their grants |
+| `forgeshelf.forgeshelf.forgeshelf_user_info` | List the user accounts of a Forgeshelf server |
 
 They share their connection options (`url`, `api_username`, `api_password` or `api_token`, `validate_certs`), which can be set once for the `group/forgeshelf.forgeshelf.forgeshelf` action group with `module_defaults`.
+
+`api_token` takes an API token (`fsa_…`, Forgeshelf 0.3.0 and later), created on the **API tokens** page with the scope the automation needs: no sign-in, and a wrong token locks no account out. An API token cannot create accounts nor set passwords; use `api_username` and `api_password` for that.
 
 ## Development
 

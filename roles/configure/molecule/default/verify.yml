@@ -78,3 +78,45 @@
           - "deployments.source_ids | length == 0"
           - "team.target.to == ['ops@example.org']"
           - "not team.enabled"
+
+    - name: "List the users"
+      forgeshelf.forgeshelf.forgeshelf_user_info:
+        url: "http://127.0.0.1:8080"
+        api_username: "admin"
+        api_password: "molecule-admin-password"
+      register: "forgeshelf_users_found"
+
+    - name: "Check the users"
+      vars:
+        alice: "{{ forgeshelf_users_found.users | selectattr('username', 'equalto', 'alice') | first }}"
+        bob: "{{ forgeshelf_users_found.users | selectattr('username', 'equalto', 'bob') | first }}"
+      ansible.builtin.assert:
+        that:
+          - "alice.display_name == 'Alice'"
+          - "alice.role == 'user'"
+          - "alice.disabled_at is none"
+          - "alice.grants | map(attribute='object') | sort == ['instance', 'shelf', 'source']"
+          - "alice.grants | selectattr('object', 'equalto', 'shelf') | map(attribute='level') | first == 'admin'"
+          - "bob.role == 'admin'"
+          - "bob.disabled_at is not none"
+
+    - name: "Sign in as alice"
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:8080/api/v1/auth/login"
+        method: "POST"
+        body_format: "json"
+        body:
+          username: "alice"
+          password: "molecule-alice-password"
+      no_log: true
+
+    - name: "A disabled account cannot sign in"
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:8080/api/v1/auth/login"
+        method: "POST"
+        body_format: "json"
+        body:
+          username: "bob"
+          password: "molecule-bob-password"
+        status_code: 401
+      no_log: true

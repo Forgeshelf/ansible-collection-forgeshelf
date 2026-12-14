@@ -23,8 +23,9 @@ forgeshelf_api_password: ""
 # @var forgeshelf_api_token
 # @var forgeshelf_api_token:type: string
 # @var forgeshelf_api_token:description: >
-# Session token used instead of forgeshelf_api_username and
-# forgeshelf_api_password.
+# API token (fsa_..., Forgeshelf 0.3.0 and later) used instead of
+# forgeshelf_api_username and forgeshelf_api_password. It needs the scope of
+# what the role changes, and cannot create users or set their passwords.
 forgeshelf_api_token: ""
 
 # @var forgeshelf_api_validate_certs
@@ -120,3 +121,28 @@ forgeshelf_notifications: []
 # Remove the notification channels whose name forgeshelf_notifications does
 # not list.
 forgeshelf_notifications_prune: false
+
+# @var forgeshelf_users
+# @var forgeshelf_users:type: list of dict
+# @var forgeshelf_users:description: >
+# Accounts to manage, applied last so that their grants can name the shelves
+# and sources above. Each entry takes the options of the
+# forgeshelf.forgeshelf.forgeshelf_user module: username, and optionally
+# display_name, password (required for a new account), update_password, role,
+# role_pinned, disabled and grants. Accounts cannot be deleted: disable them.
+# The task of an entry with a password hides its output. Creating accounts and
+# setting passwords need forgeshelf_api_password, not an API token.
+# @var forgeshelf_users:example: >
+# forgeshelf_users:
+#   - username: "alice"
+#     password: "{{ vault_alice_password }}"
+#     grants:
+#       - object: "instance"
+#         level: "read"
+#       - object: "shelf"
+#         format: "apt"
+#         slug: "internal"
+#         level: "admin"
+#   - username: "bob"
+#     disabled: true
+forgeshelf_users: []

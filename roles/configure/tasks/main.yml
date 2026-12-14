@@ -7,6 +7,8 @@
       - "forgeshelf_shelves is sequence and forgeshelf_shelves is not string"
       - "forgeshelf_notifications is sequence and forgeshelf_notifications is not string"
       - "forgeshelf_notifications | rejectattr('name', 'defined') | list | length == 0"
+      - "forgeshelf_users is sequence and forgeshelf_users is not string"
+      - "forgeshelf_users | rejectattr('username', 'defined') | list | length == 0"
       - >-
         forgeshelf_shelves | rejectattr('format', 'defined') | list | length == 0
         and forgeshelf_shelves | rejectattr('slug', 'defined') | list | length == 0
@@ -17,10 +19,11 @@
       Set forgeshelf_api_password (or forgeshelf_api_token), give each entry
       of forgeshelf_sources an owner and a repo, and each entry of
       forgeshelf_shelves a format and a slug, and each entry of
-      forgeshelf_notifications a name.
+      forgeshelf_notifications a name, and each entry of forgeshelf_users
+      a username.
     quiet: true
 
-- name: "Manage the sources, the shelves and the notifications"
+- name: "Manage the sources, the shelves, the notifications and the users"
   module_defaults:
     group/forgeshelf.forgeshelf.forgeshelf:
       url: "{{ forgeshelf_api_url }}"
@@ -174,3 +177,19 @@
                  | map(attribute='name')
                  | map('trim')
                  | list }}
+
+    - name: "Apply the declared users"  # noqa: args[module] (url comes from module_defaults)
+      forgeshelf.forgeshelf.forgeshelf_user:
+        username: "{{ item.username }}"
+        display_name: "{{ item.display_name | default(omit) }}"
+        password: "{{ item.password | default(omit) }}"
+        update_password: "{{ item.update_password | default(omit) }}"
+        role: "{{ item.role | default(omit) }}"
+        role_pinned: "{{ item.role_pinned | default(omit) }}"
+        disabled: "{{ item.disabled | default(omit) }}"
+        grants: "{{ item.grants | default(omit) }}"
+      loop: "{{ forgeshelf_users }}"
+      loop_control:
+        label: "{{ item.username }}"
+      # The item holds the password.
+      no_log: "{{ item.password is defined }}"
