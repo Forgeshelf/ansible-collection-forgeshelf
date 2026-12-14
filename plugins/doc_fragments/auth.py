@@ -22,8 +22,10 @@ options:
     type: str
   api_token:
     description:
-      - Session token (the JWT of a signed-in session) used instead of
-        O(api_username) and O(api_password).
+      - Token used instead of O(api_username) and O(api_password), no sign-in needed.
+      - An API token (C(fsa_...), Forgeshelf 0.3.0 and later), limited to its scope
+        and its creator's permissions, or the JWT of a signed-in session.
+      - An API token cannot create accounts or set passwords.
     type: str
   validate_certs:
     description:

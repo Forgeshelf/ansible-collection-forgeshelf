@@ -4,3 +4,5 @@ plugins/modules/forgeshelf_shelf.py validate-modules:missing-gplv3-license # col
 plugins/modules/forgeshelf_shelf_info.py validate-modules:missing-gplv3-license # collection is MPL-2.0
 plugins/modules/forgeshelf_source.py validate-modules:missing-gplv3-license # collection is MPL-2.0
 plugins/modules/forgeshelf_source_info.py validate-modules:missing-gplv3-license # collection is MPL-2.0
+plugins/modules/forgeshelf_user.py validate-modules:missing-gplv3-license # collection is MPL-2.0
+plugins/modules/forgeshelf_user_info.py validate-modules:missing-gplv3-license # collection is MPL-2.0

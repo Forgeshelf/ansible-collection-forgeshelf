@@ -9,3 +9,5 @@ action_groups:
     - "forgeshelf_shelf_info"
     - "forgeshelf_source"
     - "forgeshelf_source_info"
+    - "forgeshelf_user"
+    - "forgeshelf_user_info"

@@ -17,6 +17,7 @@ Configure a Forgeshelf server through its API: the sources and their selection r
   - [forgeshelf_shelves_prune](#forgeshelf_shelves_prune)
   - [forgeshelf_sources](#forgeshelf_sources)
   - [forgeshelf_sources_prune](#forgeshelf_sources_prune)
+  - [forgeshelf_users](#forgeshelf_users)
 - [Dependencies](#dependencies)
 - [License](#license)
 - [Author](#author)
@@ -44,8 +45,9 @@ forgeshelf_api_password: ''
 
 ### forgeshelf_api_token
 
-Session token used instead of forgeshelf_api_username and
-forgeshelf_api_password.
+API token (fsa_..., Forgeshelf 0.3.0 and later) used instead of
+forgeshelf_api_username and forgeshelf_api_password. It needs the scope of
+what the role changes, and cannot create users or set their passwords.
 
 **_Type:_** string<br />
 
@@ -227,6 +229,41 @@ an empty forgeshelf_sources, every source is removed.
 
 ```YAML
 forgeshelf_sources_prune: false
+```
+
+### forgeshelf_users
+
+Accounts to manage, applied last so that their grants can name the shelves
+and sources above. Each entry takes the options of the
+forgeshelf.forgeshelf.forgeshelf_user module: username, and optionally
+display_name, password (required for a new account), update_password, role,
+role_pinned, disabled and grants. Accounts cannot be deleted: disable them.
+The task of an entry with a password hides its output. Creating accounts and
+setting passwords need forgeshelf_api_password, not an API token.
+
+**_Type:_** list of dict<br />
+
+#### Default value
+
+```YAML
+forgeshelf_users: []
+```
+
+#### Example usage
+
+```YAML
+forgeshelf_users:
+  - username: "alice"
+    password: "{{ vault_alice_password }}"
+    grants:
+      - object: "instance"
+        level: "read"
+      - object: "shelf"
+        format: "apt"
+        slug: "internal"
+        level: "admin"
+  - username: "bob"
+    disabled: true
 ```
 
 ## Dependencies
