@@ -7,10 +7,9 @@ from typing import Any
 
 from .client import ForgeshelfClient, path_segment
 from .common import snake_case
+from .target import LEVELS
 
 ROLES = ["admin", "user"]
-OBJECTS = ["instance", "shelf", "source"]
-LEVELS = ["read", "maintain", "admin"]
 MIN_PASSWORD_LEN = 8
 MAX_PASSWORD_LEN = 1024
 _USERNAME = re.compile(r"[A-Za-z0-9._-]{1,64}")
