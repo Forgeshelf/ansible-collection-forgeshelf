@@ -13,6 +13,10 @@
 
 - fix\(ci\): draft the first release when no tag exists [\#2](https://github.com/Forgeshelf/ansible-collection-forgeshelf/pull/2) ([plopoyop](https://github.com/plopoyop))
 
+## ⚙️ Dependencies
+
+- fix\(ci\): update softprops/action-gh-release action \(v3.0.5 → v3.0.6\) [\#11](https://github.com/Forgeshelf/ansible-collection-forgeshelf/pull/11) ([forgeshelf-bot[bot]](https://github.com/apps/forgeshelf-bot))
+
 **Merged pull requests:**
 
 - feat\(deps\): update devbox packages [\#8](https://github.com/Forgeshelf/ansible-collection-forgeshelf/pull/8) ([forgeshelf-bot[bot]](https://github.com/apps/forgeshelf-bot))
