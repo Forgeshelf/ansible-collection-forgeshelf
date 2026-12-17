@@ -6,7 +6,7 @@
 # GitHub release (packages exist from 0.2.1). Changing it upgrades the
 # package and keeps the configuration file; database migrations run when the
 # service restarts. A version older than the installed one is refused.
-forgeshelf_version: "0.2.1"
+forgeshelf_version: 0.4.0
 
 # @var forgeshelf_release_url
 # @var forgeshelf_release_url:type: string
