@@ -7,7 +7,7 @@
     "glibcLocales@2.42-61",
     "go-task@3.53.1",
     "podman@6.2.1",
-    "prek@0.6.0",
+    "prek@0.6.1",
     "python314Packages.ansible@14.6.0",
     "python314Packages.molecule-plugins@25.8.12",
     "python314Packages.molecule@26.12.0",
