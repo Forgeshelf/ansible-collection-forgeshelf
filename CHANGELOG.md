@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.1.0](https://github.com/Forgeshelf/ansible-collection-forgeshelf/tree/0.1.0) (2026-12-17)
+## [0.1.0](https://github.com/Forgeshelf/ansible-collection-forgeshelf/tree/0.1.0) (2026-12-19)
 
 [Full Changelog](https://github.com/Forgeshelf/ansible-collection-forgeshelf/compare/2d615eb7e28878a90135c7f689906ab7d3632ce6...0.1.0)
 
@@ -15,11 +15,13 @@
 
 ## ⚙️ Dependencies
 
+- feat\(ci\): update actions/create-github-app-token action \(v3.4.0 → v3.5.0\) [\#14](https://github.com/Forgeshelf/ansible-collection-forgeshelf/pull/14) ([forgeshelf-bot[bot]](https://github.com/apps/forgeshelf-bot))
 - fix\(ci\): update renovatebot/github-action action \(v48.0.2 → v48.0.3\) [\#13](https://github.com/Forgeshelf/ansible-collection-forgeshelf/pull/13) ([forgeshelf-bot[bot]](https://github.com/apps/forgeshelf-bot))
 - fix\(ci\): update softprops/action-gh-release action \(v3.0.5 → v3.0.6\) [\#11](https://github.com/Forgeshelf/ansible-collection-forgeshelf/pull/11) ([forgeshelf-bot[bot]](https://github.com/apps/forgeshelf-bot))
 
 **Merged pull requests:**
 
+- fix\(deps\): update prek \(0.6.0 → 0.6.1\) [\#12](https://github.com/Forgeshelf/ansible-collection-forgeshelf/pull/12) ([forgeshelf-bot[bot]](https://github.com/apps/forgeshelf-bot))
 - feat\(deps\): update devbox packages [\#8](https://github.com/Forgeshelf/ansible-collection-forgeshelf/pull/8) ([forgeshelf-bot[bot]](https://github.com/apps/forgeshelf-bot))
 - feat: manage the environments and group rules [\#7](https://github.com/Forgeshelf/ansible-collection-forgeshelf/pull/7) ([plopoyop](https://github.com/plopoyop))
 - feat: manage the users and their grants [\#6](https://github.com/Forgeshelf/ansible-collection-forgeshelf/pull/6) ([plopoyop](https://github.com/plopoyop))
