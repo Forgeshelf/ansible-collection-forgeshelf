@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.1.0](https://github.com/Forgeshelf/ansible-collection-forgeshelf/tree/0.1.0) (2026-12-19)
+## [0.1.0](https://github.com/Forgeshelf/ansible-collection-forgeshelf/tree/0.1.0) (2026-12-23)
 
 [Full Changelog](https://github.com/Forgeshelf/ansible-collection-forgeshelf/compare/2d615eb7e28878a90135c7f689906ab7d3632ce6...0.1.0)
 
@@ -15,6 +15,7 @@
 
 ## ⚙️ Dependencies
 
+- feat\(ci\): update softprops/action-gh-release action \(v3.0.6 → v3.1.0\) [\#15](https://github.com/Forgeshelf/ansible-collection-forgeshelf/pull/15) ([forgeshelf-bot[bot]](https://github.com/apps/forgeshelf-bot))
 - feat\(ci\): update actions/create-github-app-token action \(v3.4.0 → v3.5.0\) [\#14](https://github.com/Forgeshelf/ansible-collection-forgeshelf/pull/14) ([forgeshelf-bot[bot]](https://github.com/apps/forgeshelf-bot))
 - fix\(ci\): update renovatebot/github-action action \(v48.0.2 → v48.0.3\) [\#13](https://github.com/Forgeshelf/ansible-collection-forgeshelf/pull/13) ([forgeshelf-bot[bot]](https://github.com/apps/forgeshelf-bot))
 - fix\(ci\): update softprops/action-gh-release action \(v3.0.5 → v3.0.6\) [\#11](https://github.com/Forgeshelf/ansible-collection-forgeshelf/pull/11) ([forgeshelf-bot[bot]](https://github.com/apps/forgeshelf-bot))
