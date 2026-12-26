@@ -160,7 +160,7 @@ service restarts. A version older than the installed one is refused.
 #### Default value
 
 ```YAML
-forgeshelf_version: 0.2.1
+forgeshelf_version: 0.7.0
 ```
 
 ## Dependencies
